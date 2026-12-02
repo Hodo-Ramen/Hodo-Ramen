@@ -1,433 +1,1133 @@
-/* Loads the exact display face supplied by the Figma file. */
-@font-face { font-family: "Bebas Neue:Regular"; src: url("https://static.figma.com/font/BebasNeue-Regular_1") format("woff2"); font-style: normal; font-weight: 400; }
-/* Loads the exact bold body face supplied by the Figma file. */
-@font-face { font-family: "DM Sans:Bold"; src: url("https://static.figma.com/font/DMSans_opsz_wght__1") format("woff2"); font-style: normal; font-weight: 700; }
-/* Loads the exact regular body face supplied by the Figma file. */
-@font-face { font-family: "DM Sans:Regular"; src: url("https://static.figma.com/font/DMSans_opsz_wght__1") format("woff2"); font-style: normal; font-weight: 400; }
-
-@layer base {
-  /* Establishes the warm canvas and smooth type used throughout the design. */
-  html { background: #f8f6f2; color: #1d1d1d; font-family: "DM Sans:Regular", sans-serif; -webkit-font-smoothing: antialiased; }
-  /* Removes the browser margin and guarantees a full-height application. */
-  body { margin: 0; min-width: 320px; min-height: 100vh; }
-  /* Makes interactive controls inherit the project typography. */
-  button, input { font: inherit; }
-  /* Makes buttons visibly interactive without browser chrome. */
-  button { cursor: pointer; }
+/* ==================== 1. FONTS & BASE STYLES ==================== */
+@font-face {
+  font-family: "Bebas Neue:Regular";
+  src: url("https://static.figma.com/font/BebasNeue-Regular_1") format("woff2");
+  font-weight: 400;
 }
 
-/* Keeps the footer at the bottom on short screens. */
-.app-shell { display: flex; min-height: 100vh; flex-direction: column; background: #f8f6f2; }
-/* Lets page content occupy all remaining vertical space. */
-main { flex: 1; }
-/* Recreates the Figma prototype's 180 ms dissolve. */
-.page-dissolve { animation: dissolve 180ms cubic-bezier(0, 0, .58, 1); }
-/* Ensures inactive HTML page sections are completely removed from layout. */
-.site-page[hidden] { display: none !important; }
-/* Defines the prototype dissolve frames. */
-@keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
-/* Provides the standard 1320 px Figma content width responsively. */
-.section { width: min(1320px, calc(100% - 48px)); margin: 0 auto; padding: 40px 0; }
-/* Applies the condensed display font to all editorial headings. */
-h1, h2, h3 { margin: 0; font-family: "Bebas Neue:Regular", sans-serif; font-weight: 400; line-height: 1; }
-/* Matches the large page-title scale. */
+@font-face {
+  font-family: "DM Sans:Bold";
+  src: url("https://static.figma.com/font/DMSans_opsz_wght__1") format("woff2");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "DM Sans:Regular";
+  src: url("https://static.figma.com/font/DMSans_opsz_wght__1") format("woff2");
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f8f6f2;
+  color: #1d1d1d;
+  font-family: "DM Sans:Regular", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f8f6f2;
+}
+
+main {
+  flex: 1;
+}
+
+.page-dissolve {
+  animation: dissolve 180ms cubic-bezier(0, 0, 0.58, 1);
+}
+
+@keyframes dissolve {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.section {
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* ==================== 2. TYPOGRAPHY & BUTTONS ==================== */
+h1, h2, h3 {
+  margin: 0;
+  font-family: "Bebas Neue:Regular", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
 h1 { font-size: clamp(50px, 5vw, 70px); }
-/* Matches the section-title scale. */
 h2 { font-size: clamp(30px, 3vw, 42px); }
-/* Keeps paragraph rhythm compact and readable. */
 p { margin: 0; line-height: 1.35; }
-/* Styles the small red labels used above headings. */
-.eyebrow { margin-bottom: 18px; color: #cd1420; font-family: "DM Sans:Bold", sans-serif; font-size: 12px; font-weight: 700; }
-/* Styles secondary copy. */
-.muted { color: #6b625e; }
 
-/* Builds the exact white/warm desktop navigation bar. */
-.site-header { display: grid; grid-template-columns: 330px 1fr 280px; align-items: center; width: min(1320px, calc(100% - 48px)); min-height: 128px; margin: 0 auto; border-bottom: 1px solid #dcd6d0; }
-/* Aligns navigation links in one centered row. */
-.site-header nav { display: flex; align-self: stretch; align-items: center; justify-content: center; gap: 36px; }
-/* Creates the nav link hit areas and neutral state. */
-.site-header nav button { position: relative; height: 100%; border: 0; background: transparent; color: #1d1d1d; font-family: "DM Sans:Bold", sans-serif; font-weight: 700; }
-/* Marks the current page in red. */
-.site-header nav button.active { color: #cd1420; }
-/* Draws the active Figma underline. */
-.site-header nav button.active::after { position: absolute; right: 0; bottom: 31px; left: 0; height: 3px; background: #cd1420; content: ""; }
-/* Lays out the logo image and wordmark. */
-.brand { display: flex; align-items: center; gap: 16px; border: 0; background: transparent; color: inherit; text-align: left; }
-/* Preserves the supplied logo's intended 72 px square. */
-.brand img { width: 72px; height: 72px; border-radius: 4px; object-fit: contain; }
-/* Stacks the wordmark and descriptor. */
-.brand span { display: flex; flex-direction: column; gap: 7px; }
-/* Recreates the condensed wordmark. */
-.brand strong { font-family: "Bebas Neue:Regular", sans-serif; font-size: 32px; font-weight: 400; line-height: 1; }
-/* Recreates the small brand descriptor. */
-.brand small { color: #6b625e; font-family: "DM Sans:Bold", sans-serif; font-size: 10px; }
-/* Provides the dark rectangular action style. */
-.dark-button { min-height: 52px; padding: 0 26px; border: 0; border-radius: 4px; background: #252525; color: #fffdfc; font-family: "DM Sans:Bold", sans-serif; font-size: 14px; font-weight: 700; }
-/* Keeps the account action at the right. */
-.account-button { width: 280px; }
-/* Provides the main Hodō red action style. */
-.primary-button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; padding: 0 26px; border: 0; border-radius: 4px; background: #cd1420; color: #fffdfc; font-family: "DM Sans:Bold", sans-serif; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; }
-/* Provides bordered secondary actions. */
-.outline-button { min-height: 44px; padding: 0 28px; border: 1px solid #dcd6d0; border-radius: 4px; background: white; font-family: "DM Sans:Bold", sans-serif; font-size: 14px; font-weight: 700; }
-/* Styles inline red actions. */
-.text-link { padding: 0; border: 0; background: transparent; color: #cd1420; font-family: "DM Sans:Bold", sans-serif; font-size: 13px; font-weight: 700; text-align: left; }
-/* Styles the subtle back action. */
-.back-link { margin-bottom: 40px; padding: 0; border: 0; background: transparent; color: #6b625e; font-size: 13px; }
+.eyebrow {
+  margin-bottom: 18px;
+  color: #cd1420;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
 
-/* Creates the dark split home hero. */
-.hero { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 510px; background: #252525; color: white; }
-/* Positions the hero words inside the standard content gutter. */
-.hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 60px max(32px, calc((100vw - 1320px) / 2)); }
-/* Gives the hero its oversized display type. */
-.hero-copy h1 { margin-bottom: 18px; font-size: clamp(60px, 7vw, 100px); }
-/* Softens the hero body copy. */
-.hero-copy > p:not(.eyebrow) { margin-bottom: 34px; color: #dcd6d0; }
-/* Turns the supplied ramen photograph into the interactive right hero half. */
-.hero-image { min-height: 420px; padding: 0; overflow: hidden; border: 0; background: #111; }
-/* Crops the ramen photo like the Figma design. */
-.hero-image img { width: 100%; height: 100%; object-fit: cover; }
-/* Aligns section headings and their supporting link. */
-.section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 24px; }
-/* Creates three equal dish cards. */
-.dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-/* Provides the white card container. */
-.dish-card { padding: 0; overflow: hidden; border: 0; border-radius: 4px; background: white; color: #1d1d1d; text-align: left; }
-/* Sizes each card image consistently. */
-.dish-card > img { width: 100%; height: 205px; object-fit: cover; }
-/* Arranges the card metadata. */
-.dish-card > div { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 18px; }
-/* Colors the card price and action red. */
-.dish-card b, .dish-card span { color: #cd1420; }
-/* Places detail and action lines across the card. */
-.dish-card small, .dish-card span { grid-column: 1 / -1; }
-/* Styles the muted card descriptor. */
-.dish-card small { color: #6b625e; }
-/* Styles the compact card action. */
-.dish-card span { font-family: "DM Sans:Bold", sans-serif; font-size: 12px; font-weight: 700; }
-/* Creates the pale editorial story band. */
-.story-band { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; padding: 60px max(32px, calc((100vw - 1320px) / 2)); background: #ede8e2; }
-/* Controls the story paragraph measure. */
-.story-band > div:last-child { max-width: 540px; padding-top: 20px; }
-/* Separates story text from its action. */
-.story-band .text-link { margin-top: 36px; }
-/* Creates the red loyalty strip. */
-.club-band { display: flex; align-items: center; justify-content: space-between; padding: 42px max(32px, calc((100vw - 1320px) / 2)); background: #d91020; color: white; }
-/* Gives the club button its fixed desktop width. */
-.club-band .dark-button { width: 240px; }
+.muted {
+  color: #6b625e;
+}
 
-/* Spaces the menu introduction. */
-.menu-page > h1 { margin-bottom: 8px; }
-/* Creates the six category controls. */
-.category-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; max-width: 1020px; margin: 24px auto 32px; }
-/* Styles individual category controls. */
-.category-tabs button { min-height: 44px; border: 1px solid #dcd6d0; border-radius: 3px; background: white; font-family: "DM Sans:Bold", sans-serif; font-size: 12px; }
-/* Builds the physical-menu and best-seller collage. */
-.menu-showcase { display: grid; grid-template-columns: 416px 1fr 1fr; gap: 24px; align-items: start; margin-bottom: 56px; }
-/* Lets the third dish center beneath the two cards as in the frame. */
-.menu-showcase > .dish-card:last-child { grid-column: 2 / 4; width: 50%; justify-self: center; }
-/* Keeps the physical menu spanning both card rows. */
-.physical-menu { grid-row: span 2; }
-/* Preserves the original menu image ratio. */
-.physical-menu img { width: 100%; height: 520px; object-fit: contain; }
-/* Spaces the caption below the physical menu. */
-.physical-menu .eyebrow { margin-top: 16px; margin-bottom: 10px; }
-/* Adds space before the full menu tables. */
-.menu-page > h2 { margin-bottom: 24px; }
-/* Creates three equal menu columns. */
-.price-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-/* Creates each white price list. */
-.price-card { padding: 24px; border-radius: 4px; background: white; }
-/* Adds the red underline beneath price-list headings. */
-.price-card h3::after { display: block; width: 38px; height: 2px; margin: 12px 0; background: #cd1420; content: ""; }
-/* Builds each clickable menu line. */
-.price-card button { display: flex; width: 100%; justify-content: space-between; padding: 8px 0; border: 0; border-bottom: 1px solid #ede8e2; background: transparent; font-size: 12px; }
-/* Colors all list prices red. */
-.price-card b, .addons b { color: #cd1420; }
-/* Creates the add-ons strip. */
-.addons { margin: 24px 0; padding: 24px; border-radius: 4px; background: #ede8e2; }
-/* Lays add-ons out in three columns. */
-.addons > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 48px; margin-top: 18px; }
-/* Aligns add-on labels and prices. */
-.addons p { display: flex; justify-content: space-between; font-size: 12px; }
-/* Makes the menu delivery CTA span the section. */
-.menu-page > .primary-button { width: 100%; }
+/* Shared button styles (works on both <button> and <a>) */
+.dark-button,
+.primary-button,
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
 
-/* Splits the selected dish image and details. */
-.product-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 60px; align-items: center; }
-/* Preserves the large square ramen crop. */
-.product-image { width: 100%; aspect-ratio: 1.06; border-radius: 4px; object-fit: cover; }
-/* Gives the product title its Figma scale. */
-.product-info h1 { margin-bottom: 44px; font-size: clamp(56px, 5vw, 68px); }
-/* Styles the red product price. */
-.price { margin-bottom: 22px; color: #cd1420; font-family: "DM Sans:Bold", sans-serif; font-size: 34px; font-weight: 700; }
-/* Spaces product descriptive copy. */
-.product-info > p { margin-bottom: 35px; font-size: 18px; }
-/* Styles the ingredients note. */
-.product-info > small { color: #6b625e; font-family: "DM Sans:Bold", sans-serif; font-size: 11px; }
-/* Draws the product divider. */
-.product-info hr { margin: 25px 0; border: 0; border-top: 1px solid #dcd6d0; }
-/* Styles field section labels. */
-.field-title { display: block; margin-bottom: 14px; font-size: 12px; }
-/* Creates two equal extra selectors. */
-.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-/* Styles extra selector surfaces. */
-.extras label { padding: 16px; border-radius: 4px; background: #ede8e2; font-size: 14px; }
-/* Aligns quantity controls and add action. */
-.order-controls { display: grid; grid-template-columns: 150px 1fr; gap: 18px; margin-top: 24px; }
-/* Lays out the quantity stepper. */
-.stepper { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; border-radius: 4px; background: #ede8e2; text-align: center; }
-/* Styles the decrement and increment buttons. */
-.stepper button { height: 48px; border: 1px solid #dcd6d0; border-radius: 4px; background: white; }
+.dark-button {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  background: #252525;
+  color: #fffdfc;
+}
 
-/* Splits the login art and form into equal panels. */
-.login-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 800px; }
-/* Creates the full-bleed photographic login panel. */
-.login-art { display: flex; flex-direction: column; justify-content: center; padding: 60px max(44px, calc((100vw - 1320px) / 2)); background-position: center; background-size: cover; color: white; }
-/* Uses the supplied customer restaurant photograph directly from HTML. */
-.customer-art { background-image: linear-gradient(rgba(20,20,20,.38), rgba(20,20,20,.38)), url("assets/d6815.png"); }
-/* Preserves the admin artwork's saturated treatment. */
-.admin-art { background-image: linear-gradient(rgba(20,20,20,.38), rgba(20,20,20,.38)), url("assets/a66e5.png"); background-position: center; }
-/* Colors art-panel labels pale pink. */
-.login-art .eyebrow { color: #f9d9d7; }
-/* Sizes the login marketing headline. */
-.login-art h1 { margin: 50px 0; font-size: clamp(62px, 7vw, 87px); }
-/* Sizes the art-panel supporting copy. */
-.login-art > p:not(.eyebrow) { font-size: 20px; }
-/* Centers the usable form at the Figma width. */
-.login-form { display: flex; width: min(500px, calc(100% - 64px)); flex-direction: column; justify-content: center; margin: auto; gap: 28px; }
-/* Creates the customer/admin segmented control. */
-.role-tabs { display: grid; grid-template-columns: 1fr 1fr; }
-/* Styles each role tab. */
-.role-tabs button { height: 48px; border: 0; border-radius: 4px; background: #ede8e2; font-family: "DM Sans:Bold", sans-serif; font-weight: 700; }
-/* Marks the active role tab. */
-.role-tabs button.selected { background: #252525; color: white; }
-/* Uses the large Figma login title. */
-.login-form h1 { margin: 36px 0 10px; font-size: 67px; }
-/* Stacks form labels and fields. */
-.login-form > label, .field { display: flex; flex-direction: column; gap: 10px; font-family: "DM Sans:Bold", sans-serif; font-size: 12px; font-weight: 700; }
-/* Styles all text-entry boxes and makes them visibly usable. */
-.login-form input:not([type="checkbox"]), .field input { height: 56px; padding: 0 16px; border: 1px solid #dcd6d0; border-radius: 4px; background: white; outline: none; font-family: "DM Sans:Regular", sans-serif; font-weight: 400; }
-/* Adds the red focus state to working inputs. */
-.login-form input:focus, .field input:focus { border-color: #cd1420; box-shadow: 0 0 0 2px rgba(205, 20, 32, .12); }
-/* Aligns remember-me and forgot-password controls. */
-.form-row { display: flex; align-items: center; justify-content: space-between; }
-/* Keeps checkbox labels horizontal. */
-.check-label { display: flex; align-items: center; gap: 8px; color: #6b625e; font-size: 12px; }
-/* Makes the login submit action fill the form. */
-.login-form > .primary-button { width: 100%; }
+.primary-button {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  background: #cd1420;
+  color: #fffdfc;
+}
 
-/* Aligns account greeting and sign-out. */
-.account-title { display: flex; align-items: start; justify-content: space-between; margin-bottom: 44px; }
-/* Spaces account greeting copy. */
-.account-title h1 { margin-bottom: 10px; }
-/* Stacks account status and action. */
-.account-title > div:last-child { display: flex; flex-direction: column; gap: 24px; }
-/* Creates the rewards and hungry cards. */
-.account-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 30px; }
-/* Styles the dark rewards card. */
-.rewards { display: flex; min-height: 330px; flex-direction: column; padding: 30px; border-radius: 6px; background: #252525; color: white; }
-/* Sizes the points value. */
-.rewards > strong { margin: 32px 0 12px; font-family: "Bebas Neue:Regular", sans-serif; font-size: 100px; font-weight: 400; line-height: .7; }
-/* Colors rewards labels pale pink. */
-.rewards > b, .rewards > small { color: #f9d9d7; font-size: 12px; }
-/* Separates the progress message. */
-.rewards > p { margin: 34px 0 20px; font-size: 18px; }
-/* Styles the native progress bar. */
-.rewards progress { width: 100%; height: 8px; accent-color: #f9d9d7; }
-/* Aligns progress scale labels. */
-.rewards > div { display: flex; justify-content: space-between; margin-top: 12px; }
-/* Creates the pale hungry card. */
-.hungry { padding: 28px; border-radius: 6px; background: #ede8e2; }
-/* Crops the account ramen image. */
-.hungry img { width: 100%; height: 165px; margin: 20px 0; border-radius: 4px; object-fit: cover; }
-/* Makes the hungry CTA full width. */
-.hungry .primary-button { width: 100%; }
-/* Creates the three-step rewards strip. */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin: 30px 0 48px; padding: 30px; background: #ede8e2; }
-/* Styles step descriptions and details copy. */
-.steps p, .details-grid p { margin-top: 20px; color: #6b625e; }
-/* Creates the account details columns. */
-.details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; }
-/* Separates detail actions from copy. */
-.details-grid .text-link { margin-top: 45px; }
+.outline-button {
+  min-height: 44px;
+  padding: 0 28px;
+  border: 1px solid #dcd6d0;
+  background: white;
+  color: #1d1d1d;
+}
 
-/* Adds breathing room around delivery heading. */
-.delivery-page > h1 { margin-bottom: 8px; }
-/* Splits the checkout form and summary. */
-.delivery-grid { display: grid; grid-template-columns: 1.45fr .85fr; gap: 60px; margin-top: 45px; }
-/* Stacks delivery fields. */
-.delivery-form { display: flex; flex-direction: column; gap: 22px; }
-/* Sizes numbered delivery section titles. */
-.delivery-form h2 { margin-top: 8px; font-size: 28px; }
-/* Creates paired contact fields. */
-.two-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-/* Gives city more width than postal code. */
-.city-fields { display: grid; grid-template-columns: 1.8fr 1fr; gap: 18px; }
-/* Creates the three payment choices. */
-.payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-/* Styles unselected payment buttons. */
-.payment-options button { min-height: 62px; padding: 12px; border: 1px solid #dcd6d0; border-radius: 4px; background: white; font-family: "DM Sans:Bold", sans-serif; font-size: 13px; font-weight: 700; }
-/* Marks the selected payment. */
-.payment-options button.selected { background: #252525; color: white; }
-/* Creates the pale order-summary card. */
-.order-summary { align-self: start; padding: 24px; border-radius: 6px; background: #ede8e2; }
-/* Crops the checkout bowl image. */
-.order-summary > img { width: 100%; height: 165px; margin: 24px 0 18px; object-fit: cover; }
-/* Aligns summary labels and values. */
-.order-summary > p, .confirmation-card > p { display: flex; justify-content: space-between; margin: 15px 0; font-size: 13px; }
-/* Makes the order action full width. */
-.order-summary .primary-button { width: 100%; margin: 4px 0 18px; }
+.text-link {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #cd1420;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
 
-/* Adds vertical space around the about intro. */
-.about-page .intro { padding-top: 45px; padding-bottom: 85px; }
-/* Builds each image-and-story row. */
-.story-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-/* Extends tinted sections across the viewport. */
-.story-row.tinted { width: 100%; padding-right: max(24px, calc((100% - 1320px) / 2)); padding-left: max(24px, calc((100% - 1320px) / 2)); background: #ede8e2; }
-/* Crops story images. */
-.story-row > img { width: 100%; height: 390px; object-fit: cover; }
-/* Sizes story headings. */
-.story-row h2 { margin-bottom: 24px; font-size: 58px; }
-/* Constrains story body copy. */
-.story-row p:not(.eyebrow) { max-width: 570px; font-size: 18px; }
-/* Separates the location action. */
-.story-row .text-link { margin-top: 28px; }
-/* Creates three restaurant values. */
-.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; padding-top: 48px; padding-bottom: 60px; }
-/* Styles value descriptions. */
-.values p { margin-top: 18px; color: #6b625e; font-size: 13px; }
+.back-link {
+  display: inline-block;
+  margin-bottom: 40px;
+  color: #6b625e;
+  font-size: 13px;
+}
 
-/* Spaces the location title from its content. */
-.location-page > h1 { margin-bottom: 42px; }
-/* Splits address details from the map. */
-.location-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 60px; }
-/* Sizes the restaurant name. */
-.location-grid h2 { margin-bottom: 35px; font-size: 40px; }
-/* Sizes the street address. */
-.location-grid h3 { margin-bottom: 25px; font-family: "DM Sans:Bold", sans-serif; font-size: 28px; font-weight: 700; line-height: 1.15; }
-/* Sizes the storefront photo. */
-.location-grid > div:first-child > img { width: 100%; height: 300px; margin-top: 20px; object-fit: cover; }
-/* Creates the illustrative map surface. */
-.map-placeholder { position: relative; height: 520px; overflow: hidden; border-radius: 6px; background-color: #e4e1db; background-image: linear-gradient(90deg, transparent 30%, #fff 30%, #fff 34%, transparent 34%, transparent 70%, #fff 70%, #fff 74%, transparent 74%), linear-gradient(0deg, transparent 43%, #fff 43%, #fff 52%, transparent 52%); }
-/* Labels the map preview. */
-.map-placeholder > span { position: absolute; top: 20px; left: 20px; padding: 14px; background: white; font-size: 9px; }
-/* Creates the map information card. */
-.map-placeholder > div { position: absolute; top: 180px; right: 0; left: 150px; padding: 28px; background: white; }
-/* Positions the supplied map pin. */
-.map-placeholder > img { position: absolute; top: 310px; left: 50%; width: 44px; height: 56px; }
-/* Makes the Google Maps action full width. */
-.location-grid > div:last-child > .primary-button { display: flex; width: 100%; margin-top: 22px; }
-/* Creates the three contact methods. */
-.contact-strip { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); gap: 60px; margin: 45px -24px -40px; padding: 45px max(24px, calc((100vw - 1320px) / 2)); background: #ede8e2; }
-/* Styles contact links red. */
-.contact-strip a { display: block; margin: 32px 0 12px; color: #cd1420; font-family: "DM Sans:Bold", sans-serif; font-weight: 700; text-decoration: none; }
-/* Styles contact helper copy. */
-.contact-strip p { color: #6b625e; font-size: 12px; }
+/* ==================== 3. HEADER & NAVIGATION ==================== */
+.site-header {
+  display: grid;
+  grid-template-columns: 330px 1fr 280px;
+  align-items: center;
+  width: min(1320px, calc(100% - 48px));
+  min-height: 128px;
+  margin: 0 auto;
+  border-bottom: 1px solid #dcd6d0;
+}
 
-/* Centers the order confirmation card in a tall neutral area. */
-.confirmation-page { display: grid; min-height: 690px; place-items: center; padding: 40px 24px; }
-/* Creates the white confirmation surface. */
-.confirmation-card { width: min(680px, 100%); padding: 28px; border-radius: 6px; background: white; }
-/* Sizes the confirmation title. */
-.confirmation-card h1 { margin-bottom: 28px; font-size: 48px; }
-/* Styles the loyalty note. */
-.confirmation-card > small { display: block; margin: 20px 0; color: #6b625e; }
-/* Makes confirmation actions fill the card. */
-.confirmation-card .primary-button, .confirmation-card .outline-button { width: 100%; margin-top: 14px; }
+.site-header nav {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
 
-/* Builds the dark footer and its interior spacing. */
-.site-footer { padding: 38px max(24px, calc((100vw - 1320px) / 2)) 26px; background: #252525; color: white; }
-/* Aligns footer branding and links. */
-.footer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 28px; }
-/* Keeps footer nav in a row. */
-.footer-top nav { display: flex; gap: 55px; }
-/* Styles footer nav links. */
-.footer-top nav button { border: 0; background: transparent; color: white; font-family: "DM Sans:Bold", sans-serif; font-weight: 700; }
-/* Makes the footer descriptor visible on dark. */
-.brand-light small { color: #bdb5ae; }
-/* Aligns footer legal copy. */
-.footer-bottom { display: flex; justify-content: space-between; padding-top: 25px; border-top: 1px solid #746f6b; color: #bdb5ae; font-size: 11px; }
+.site-header nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #1d1d1d;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-weight: 700;
+}
 
-/* Reflows all major two-column layouts for tablets and phones. */
+.site-header nav a.active {
+  color: #cd1420;
+}
+
+.site-header nav a.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 31px;
+  left: 0;
+  height: 3px;
+  background: #cd1420;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand img {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.brand span {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.brand strong {
+  font-family: "Bebas Neue:Regular", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.brand small {
+  color: #6b625e;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 10px;
+}
+
+.account-button {
+  width: 280px;
+}
+
+/* ==================== 4. HOME PAGE ==================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 510px;
+  background: #252525;
+  color: white;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px max(32px, calc((100vw - 1320px) / 2));
+}
+
+.hero-copy h1 {
+  margin-bottom: 18px;
+  font-size: clamp(60px, 7vw, 100px);
+}
+
+.hero-copy > p:not(.eyebrow) {
+  margin-bottom: 34px;
+  color: #dcd6d0;
+}
+
+.hero-image {
+  display: block;
+  min-height: 420px;
+  overflow: hidden;
+  background: #111;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.dish-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: white;
+  color: #1d1d1d;
+}
+
+.dish-card > img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+
+.dish-card > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 18px;
+}
+
+.dish-card b,
+.dish-card span {
+  color: #cd1420;
+}
+
+.dish-card small,
+.dish-card span {
+  grid-column: 1 / -1;
+}
+
+.dish-card small {
+  color: #6b625e;
+}
+
+.dish-card span {
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.story-band {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  padding: 60px max(32px, calc((100vw - 1320px) / 2));
+  background: #ede8e2;
+}
+
+.story-band > div:last-child {
+  max-width: 540px;
+  padding-top: 20px;
+}
+
+.story-band .text-link {
+  margin-top: 36px;
+}
+
+.club-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 42px max(32px, calc((100vw - 1320px) / 2));
+  background: #d91020;
+  color: white;
+}
+
+.club-band .dark-button {
+  width: 240px;
+}
+
+/* ==================== 5. MENU PAGE ==================== */
+.menu-page > h1 {
+  margin-bottom: 8px;
+}
+
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  max-width: 1020px;
+  margin: 24px auto 32px;
+}
+
+.category-tabs button {
+  min-height: 44px;
+  border: 1px solid #dcd6d0;
+  border-radius: 3px;
+  background: white;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 12px;
+}
+
+.menu-showcase {
+  display: grid;
+  grid-template-columns: 416px 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+.menu-showcase > .dish-card:last-child {
+  grid-column: 2 / 4;
+  width: 50%;
+  justify-self: center;
+}
+
+.physical-menu {
+  grid-row: span 2;
+}
+
+.physical-menu img {
+  width: 100%;
+  height: 520px;
+  object-fit: contain;
+}
+
+.physical-menu .eyebrow {
+  margin: 16px 0 10px;
+}
+
+.menu-page > h2 {
+  margin-bottom: 24px;
+}
+
+.price-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.price-card {
+  padding: 24px;
+  border-radius: 4px;
+  background: white;
+}
+
+.price-card h3::after {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 2px;
+  margin: 12px 0;
+  background: #cd1420;
+}
+
+.price-card a {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #ede8e2;
+  font-size: 12px;
+}
+
+.price-card b,
+.addons b {
+  color: #cd1420;
+}
+
+.addons {
+  margin: 24px 0;
+  padding: 24px;
+  border-radius: 4px;
+  background: #ede8e2;
+}
+
+.addons > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 48px;
+  margin-top: 18px;
+}
+
+.addons p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.menu-page > .primary-button {
+  width: 100%;
+}
+
+/* ==================== 6. PRODUCT DETAILS PAGE ==================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1.06;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.product-info h1 {
+  margin-bottom: 44px;
+  font-size: clamp(56px, 5vw, 68px);
+}
+
+.price {
+  margin-bottom: 22px;
+  color: #cd1420;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.product-info > p {
+  margin-bottom: 35px;
+  font-size: 18px;
+}
+
+.product-info > small {
+  color: #6b625e;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 11px;
+}
+
+.product-info hr {
+  margin: 25px 0;
+  border: 0;
+  border-top: 1px solid #dcd6d0;
+}
+
+.field-title {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.extras label {
+  padding: 16px;
+  border-radius: 4px;
+  background: #ede8e2;
+  font-size: 14px;
+}
+
+.order-controls {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  border-radius: 4px;
+  background: #ede8e2;
+  text-align: center;
+}
+
+.stepper button {
+  height: 48px;
+  border: 1px solid #dcd6d0;
+  border-radius: 4px;
+  background: white;
+}
+
+/* ==================== 7. LOGIN & ACCOUNT PAGES ==================== */
+.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 800px;
+}
+
+.login-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px max(44px, calc((100vw - 1320px) / 2));
+  background-position: center;
+  background-size: cover;
+  color: white;
+}
+
+.customer-art {
+  background-image: linear-gradient(rgba(20, 20, 20, 0.38), rgba(20, 20, 20, 0.38)), url("assets/d6815.png");
+}
+
+.admin-art {
+  background-image: linear-gradient(rgba(20, 20, 20, 0.38), rgba(20, 20, 20, 0.38)), url("assets/a66e5.png");
+}
+
+.login-art .eyebrow {
+  color: #f9d9d7;
+}
+
+.login-art h1 {
+  margin: 50px 0;
+  font-size: clamp(62px, 7vw, 87px);
+}
+
+.login-art > p:not(.eyebrow) {
+  font-size: 20px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(500px, calc(100% - 64px));
+  margin: auto;
+  gap: 28px;
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.role-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 4px;
+  background: #ede8e2;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-weight: 700;
+}
+
+.role-tabs a.selected {
+  background: #252525;
+  color: white;
+}
+
+.login-form h1 {
+  margin: 36px 0 10px;
+  font-size: 67px;
+}
+
+.login-form > label,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-form input:not([type="checkbox"]),
+.field input {
+  height: 56px;
+  padding: 0 16px;
+  border: 1px solid #dcd6d0;
+  border-radius: 4px;
+  background: white;
+  outline: none;
+  font-family: "DM Sans:Regular", sans-serif;
+  font-weight: 400;
+}
+
+.login-form input:focus,
+.field input:focus {
+  border-color: #cd1420;
+  box-shadow: 0 0 0 2px rgba(205, 20, 32, 0.12);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b625e;
+  font-size: 12px;
+}
+
+.login-form > .primary-button {
+  width: 100%;
+}
+
+/* Account Dashboard */
+.account-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 44px;
+}
+
+.account-title h1 {
+  margin-bottom: 10px;
+}
+
+.account-title > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 30px;
+}
+
+.rewards {
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: 30px;
+  border-radius: 6px;
+  background: #252525;
+  color: white;
+}
+
+.rewards > strong {
+  margin: 32px 0 12px;
+  font-family: "Bebas Neue:Regular", sans-serif;
+  font-size: 100px;
+  font-weight: 400;
+  line-height: 0.7;
+}
+
+.rewards > b,
+.rewards > small {
+  color: #f9d9d7;
+  font-size: 12px;
+}
+
+.rewards > p {
+  margin: 34px 0 20px;
+  font-size: 18px;
+}
+
+.rewards progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #f9d9d7;
+}
+
+.rewards > div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.hungry {
+  padding: 28px;
+  border-radius: 6px;
+  background: #ede8e2;
+}
+
+.hungry img {
+  width: 100%;
+  height: 165px;
+  margin: 20px 0;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.hungry .primary-button {
+  width: 100%;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  margin: 30px 0 48px;
+  padding: 30px;
+  background: #ede8e2;
+}
+
+.steps p,
+.details-grid p {
+  margin-top: 20px;
+  color: #6b625e;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+
+.details-grid .text-link {
+  margin-top: 45px;
+}
+
+/* ==================== 8. DELIVERY & CONFIRMATION ==================== */
+.delivery-page > h1 {
+  margin-bottom: 8px;
+}
+
+.delivery-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 60px;
+  margin-top: 45px;
+}
+
+.delivery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.delivery-form h2 {
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.city-fields {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 18px;
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.payment-options button {
+  min-height: 62px;
+  padding: 12px;
+  border: 1px solid #dcd6d0;
+  border-radius: 4px;
+  background: white;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.payment-options button.selected {
+  background: #252525;
+  color: white;
+}
+
+.order-summary {
+  align-self: start;
+  padding: 24px;
+  border-radius: 6px;
+  background: #ede8e2;
+}
+
+.order-summary > img {
+  width: 100%;
+  height: 165px;
+  margin: 24px 0 18px;
+  object-fit: cover;
+}
+
+.order-summary > p,
+.confirmation-card > p {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.order-summary .primary-button {
+  width: 100%;
+  margin: 4px 0 18px;
+}
+
+.confirmation-page {
+  display: grid;
+  place-items: center;
+  min-height: 690px;
+  padding: 40px 24px;
+}
+
+.confirmation-card {
+  width: min(680px, 100%);
+  padding: 28px;
+  border-radius: 6px;
+  background: white;
+}
+
+.confirmation-card h1 {
+  margin-bottom: 28px;
+  font-size: 48px;
+}
+
+.confirmation-card > small {
+  display: block;
+  margin: 20px 0;
+  color: #6b625e;
+}
+
+.confirmation-card .primary-button,
+.confirmation-card .outline-button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* ==================== 9. ABOUT & LOCATION PAGES ==================== */
+.about-page .intro {
+  padding-top: 45px;
+  padding-bottom: 85px;
+}
+
+.story-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.story-row.tinted {
+  width: 100%;
+  padding-right: max(24px, calc((100% - 1320px) / 2));
+  padding-left: max(24px, calc((100% - 1320px) / 2));
+  background: #ede8e2;
+}
+
+.story-row > img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+}
+
+.story-row h2 {
+  margin-bottom: 24px;
+  font-size: 58px;
+}
+
+.story-row p:not(.eyebrow) {
+  max-width: 570px;
+  font-size: 18px;
+}
+
+.story-row .text-link {
+  margin-top: 28px;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+
+.values p {
+  margin-top: 18px;
+  color: #6b625e;
+  font-size: 13px;
+}
+
+.location-page > h1 {
+  margin-bottom: 42px;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 60px;
+}
+
+.location-grid h2 {
+  margin-bottom: 35px;
+  font-size: 40px;
+}
+
+.location-grid h3 {
+  margin-bottom: 25px;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.location-grid > div:first-child > img {
+  width: 100%;
+  height: 300px;
+  margin-top: 20px;
+  object-fit: cover;
+}
+
+.map-placeholder {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #e4e1db;
+  background-image:
+    linear-gradient(90deg, transparent 30%, #fff 30%, #fff 34%, transparent 34%, transparent 70%, #fff 70%, #fff 74%, transparent 74%),
+    linear-gradient(0deg, transparent 43%, #fff 43%, #fff 52%, transparent 52%);
+}
+
+.map-placeholder > span {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 14px;
+  background: white;
+  font-size: 9px;
+}
+
+.map-placeholder > div {
+  position: absolute;
+  top: 180px;
+  right: 0;
+  left: 150px;
+  padding: 28px;
+  background: white;
+}
+
+.map-placeholder > img {
+  position: absolute;
+  top: 310px;
+  left: 50%;
+  width: 44px;
+  height: 56px;
+}
+
+.location-grid > div:last-child > .primary-button {
+  display: flex;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.contact-strip {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  margin: 45px -24px -40px;
+  padding: 45px max(24px, calc((100vw - 1320px) / 2));
+  background: #ede8e2;
+}
+
+.contact-strip a {
+  display: block;
+  margin: 32px 0 12px;
+  color: #cd1420;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-weight: 700;
+}
+
+.contact-strip p {
+  color: #6b625e;
+  font-size: 12px;
+}
+
+/* ==================== 10. FOOTER ==================== */
+.site-footer {
+  padding: 38px max(24px, calc((100vw - 1320px) / 2)) 26px;
+  background: #252525;
+  color: white;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 28px;
+}
+
+.footer-top nav {
+  display: flex;
+  gap: 55px;
+}
+
+.footer-top nav a {
+  color: white;
+  font-family: "DM Sans:Bold", sans-serif;
+  font-weight: 700;
+}
+
+.brand-light small {
+  color: #bdb5ae;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 25px;
+  border-top: 1px solid #746f6b;
+  color: #bdb5ae;
+  font-size: 11px;
+}
+
+/* ==================== 11. RESPONSIVE BREAKPOINTS ==================== */
 @media (max-width: 900px) {
-  /* Converts the desktop header into a compact wrapping header. */
   .site-header { grid-template-columns: 1fr auto; padding: 16px 0; }
-  /* Moves navigation beneath the brand. */
   .site-header nav { grid-column: 1 / -1; grid-row: 2; order: 3; min-height: 56px; gap: 20px; overflow-x: auto; }
-  /* Hides the long brand descriptor on small screens. */
   .brand small { display: none; }
-  /* Reduces the logo size on small screens. */
   .brand img { width: 54px; height: 54px; }
-  /* Reduces the wordmark size on small screens. */
   .brand strong { font-size: 26px; }
-  /* Fits the account action into compact navigation. */
   .account-button { width: auto; min-height: 46px; padding: 0 15px; }
-  /* Stacks hero content and image. */
-  .hero { grid-template-columns: 1fr; }
-  /* Keeps hero content inside a normal mobile gutter. */
+
+  .hero, .dish-grid, .price-columns, .account-grid, .details-grid,
+  .delivery-grid, .location-grid, .product-grid, .login-layout, .story-row {
+    grid-template-columns: 1fr;
+  }
+
   .hero-copy { padding: 55px 24px; }
-  /* Places the hero photo beneath copy. */
   .hero-image { min-height: 360px; }
-  /* Converts repeated card grids to one column. */
-  .dish-grid, .price-columns, .account-grid, .details-grid, .delivery-grid, .location-grid { grid-template-columns: 1fr; }
-  /* Stacks menu collage content. */
   .menu-showcase { grid-template-columns: 1fr 1fr; }
-  /* Returns the physical menu to one normal row. */
   .physical-menu { grid-column: 1 / -1; grid-row: auto; max-width: 416px; margin: auto; }
-  /* Keeps the third dish in the regular grid. */
   .menu-showcase > .dish-card:last-child { grid-column: auto; width: 100%; }
-  /* Stacks product image and details. */
-  .product-grid { grid-template-columns: 1fr; }
-  /* Stacks login image and form. */
-  .login-layout { grid-template-columns: 1fr; }
-  /* Reduces the login art height. */
   .login-art { min-height: 580px; padding: 50px 32px; }
-  /* Gives the login form vertical breathing room. */
   .login-form { padding: 60px 0; }
-  /* Stacks about-story rows. */
-  .story-row { grid-template-columns: 1fr; }
-  /* Keeps images first in tinted story rows. */
-  .story-row.tinted { grid-template-columns: 1fr; }
-  /* Stacks footer content. */
   .footer-top { align-items: flex-start; flex-direction: column; gap: 32px; }
-  /* Allows footer links to wrap. */
   .footer-top nav { flex-wrap: wrap; gap: 24px; }
 }
 
-/* Optimizes dense controls for narrow phones. */
 @media (max-width: 600px) {
-  /* Tightens the shared section gutter. */
   .section { width: min(100% - 32px, 1320px); }
-  /* Keeps only essential header wordmark content. */
   .brand span { display: none; }
-  /* Makes main links easier to scan on mobile. */
   .site-header nav { justify-content: flex-start; }
-  /* Removes the underline offset designed for desktop. */
-  .site-header nav button.active::after { bottom: 5px; }
-  /* Stacks editorial bands. */
-  .story-band { grid-template-columns: 1fr; gap: 30px; padding: 45px 24px; }
-  /* Stacks the red club CTA. */
+  .site-header nav a.active::after { bottom: 5px; }
+
+  .story-band, .menu-showcase, .addons > div, .extras, .order-controls,
+  .steps, .values, .contact-strip, .two-fields, .city-fields, .payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .story-band { gap: 30px; padding: 45px 24px; }
   .club-band { align-items: flex-start; flex-direction: column; gap: 24px; padding: 38px 24px; }
-  /* Makes club CTA full width. */
   .club-band .dark-button { width: 100%; }
-  /* Makes menu categories horizontally scrollable. */
   .category-tabs { display: flex; overflow-x: auto; }
-  /* Gives each category a reliable tap width. */
   .category-tabs button { min-width: 110px; }
-  /* Stacks menu dish cards. */
-  .menu-showcase { grid-template-columns: 1fr; }
-  /* Stacks add-ons. */
-  .addons > div { grid-template-columns: 1fr; }
-  /* Stacks product extras and order controls. */
-  .extras, .order-controls { grid-template-columns: 1fr; }
-  /* Stacks reward steps. */
-  .steps, .values, .contact-strip { grid-template-columns: 1fr; }
-  /* Stacks paired checkout fields. */
-  .two-fields, .city-fields, .payment-options { grid-template-columns: 1fr; }
-  /* Stacks account heading and sign out. */
   .account-title { flex-direction: column; gap: 30px; }
-  /* Reduces large login headings. */
   .login-form h1 { font-size: 52px; }
-  /* Stacks confirmation legal copy. */
   .footer-bottom { flex-direction: column; gap: 12px; }
 }

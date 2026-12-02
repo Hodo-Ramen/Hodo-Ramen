@@ -1,222 +1,121 @@
-"use strict";
-
 document.addEventListener("DOMContentLoaded", function () {
-  const state = {
-    currentPage: "home",
-    loggedIn: false,
-    quantity: 1,
-    wholeEgg: false,
-    halfEgg: false,
-    payment: "GCash",
-  };
+  // 1. Load saved state from localStorage (or use defaults)
+  var loggedIn = localStorage.getItem("loggedIn") === "true";
+  var quantity = Number(localStorage.getItem("quantity")) || 1;
+  var wholeEgg = localStorage.getItem("wholeEgg") === "true";
+  var halfEgg = localStorage.getItem("halfEgg") === "true";
+  var payment = localStorage.getItem("payment") || "GCash";
 
-  const pageSections = Array.from(document.querySelectorAll("[data-page]"));
-  const headerNavigationButtons = Array.from(
-    document.querySelectorAll(".site-header nav [data-go]"),
-  );
-  const headerAccountButton = document.querySelector(".account-button");
-  const wholeEggInput = document.querySelector("#whole-egg");
-  const halfEggInput = document.querySelector("#half-egg");
-
-  function calculateFoodTotal() {
-    let priceForOneBowl = 188;
-
-    if (state.wholeEgg) {
-      priceForOneBowl += 15;
-    }
-
-    if (state.halfEgg) {
-      priceForOneBowl += 8;
-    }
-
-    return priceForOneBowl * state.quantity;
+  // 2. Update header account button text & link
+  var accountBtn = document.querySelector(".account-button");
+  if (accountBtn) {
+    accountBtn.textContent = loggedIn ? "My account ↗" : "Log in / Join the club ↗";
+    accountBtn.setAttribute("href", loggedIn ? "account.html" : "customer.html");
   }
 
-  function updateText(selector, value) {
-    const elements = document.querySelectorAll(selector);
-
-    elements.forEach(function (element) {
-      element.textContent = value;
-    });
-  }
-
+  // 3. Calculate and display order totals across pages
   function updateOrderInformation() {
-    const foodTotal = calculateFoodTotal();
-    const orderTotal = foodTotal + 60;
+    var bowlPrice = 188;
+    if (wholeEgg) bowlPrice += 15;
+    if (halfEgg) bowlPrice += 8;
 
-    updateText('[data-bind="quantity"]', String(state.quantity));
-    updateText('[data-bind="food-total"]', `₱${foodTotal}`);
-    updateText('[data-bind="order-total"]', `₱${orderTotal}`);
-    updateText('[data-bind="payment"]', state.payment);
+    var foodTotal = bowlPrice * quantity;
+    var orderTotal = foodTotal + 60;
 
-    const addToOrderButton = document.querySelector('[data-bind="add-total"]');
+    setText('[data-bind="quantity"]', quantity);
+    setText('[data-bind="food-total"]', "₱" + foodTotal);
+    setText('[data-bind="order-total"]', "₱" + orderTotal);
+    setText('[data-bind="payment"]', payment);
+    setText('[data-bind="add-total"]', "Add to order · ₱" + foodTotal);
+  }
 
-    if (addToOrderButton) {
-      addToOrderButton.textContent = `Add to order · ₱${foodTotal}`;
+  function setText(selector, value) {
+    var elements = document.querySelectorAll(selector);
+    for (var i = 0; i < elements.length; i++) {
+      elements[i].textContent = value;
     }
   }
 
-  function updateHeader() {
-    const activePage = state.currentPage === "product" ? "menu" : state.currentPage;
+  // 4. Product page: Egg checkboxes & quantity stepper
+  var wholeEggInput = document.querySelector("#whole-egg");
+  var halfEggInput = document.querySelector("#half-egg");
 
-    headerNavigationButtons.forEach(function (button) {
-      const isActive = button.dataset.go === activePage;
-      button.classList.toggle("active", isActive);
+  if (wholeEggInput) {
+    wholeEggInput.checked = wholeEgg;
+    wholeEggInput.addEventListener("change", function () {
+      wholeEgg = wholeEggInput.checked;
+      localStorage.setItem("wholeEgg", wholeEgg);
+      updateOrderInformation();
     });
-
-    if (headerAccountButton) {
-      headerAccountButton.textContent = state.loggedIn
-        ? "My account ↗"
-        : "Log in / Join the club ↗";
-    }
   }
 
-  function showPage(pageName, shouldScroll) {
-    const requestedPage = document.querySelector(`[data-page="${pageName}"]`);
-
-    if (!requestedPage) {
-      return;
-    }
-
-    state.currentPage = pageName;
-
-    pageSections.forEach(function (section) {
-      section.hidden = section !== requestedPage;
+  if (halfEggInput) {
+    halfEggInput.checked = halfEgg;
+    halfEggInput.addEventListener("change", function () {
+      halfEgg = halfEggInput.checked;
+      localStorage.setItem("halfEgg", halfEgg);
+      updateOrderInformation();
     });
-
-    updateHeader();
-    updateOrderInformation();
-
-    if (shouldScroll !== false) {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    }
   }
 
-  function selectPayment(paymentButton) {
-    const paymentName = paymentButton.dataset.payment;
-
-    if (!paymentName) {
-      return;
-    }
-
-    state.payment = paymentName;
-
-    document.querySelectorAll("[data-payment]").forEach(function (button) {
-      button.classList.toggle("selected", button === paymentButton);
-    });
-
-    updateOrderInformation();
-  }
-
-  function handleAction(actionName) {
-    switch (actionName) {
-      case "account":
-        showPage(state.loggedIn ? "account" : "customer");
-        break;
-
-      case "sign-out":
-        state.loggedIn = false;
-        showPage("customer");
-        break;
-
-      case "increase":
-        state.quantity += 1;
-        updateOrderInformation();
-        break;
-
-      case "decrease":
-        state.quantity = Math.max(1, state.quantity - 1);
-        updateOrderInformation();
-        break;
-
-      case "full-menu": {
-        const fullMenu = document.querySelector("#full-menu");
-
-        if (fullMenu) {
-          fullMenu.scrollIntoView({
-            behavior: "smooth",
-          });
-        }
-        break;
-      }
-
-      case "forgot":
-        window.alert("Password reset instructions would be sent by email.");
-        break;
-
-      case "register":
-        window.alert("Demo registration is ready to use.");
-        break;
-    }
-  }
-
+  // 5. Handle button clicks (quantity, payment, category scroll, demo alerts)
   document.addEventListener("click", function (event) {
-    if (!(event.target instanceof Element)) {
+    var button = event.target.closest("[data-action], [data-payment]");
+    if (!button) return;
+
+    // Payment selection on delivery.html
+    if (button.dataset.payment) {
+      payment = button.dataset.payment;
+      localStorage.setItem("payment", payment);
+
+      var allPayBtns = document.querySelectorAll("[data-payment]");
+      for (var i = 0; i < allPayBtns.length; i++) {
+        allPayBtns[i].classList.toggle("selected", allPayBtns[i] === button);
+      }
+      updateOrderInformation();
       return;
     }
 
-    const control = event.target.closest("button, a");
+    // Other actions
+    var action = button.dataset.action;
 
-    if (!control) {
-      return;
-    }
-
-    if (control.dataset.go) {
-      event.preventDefault();
-      showPage(control.dataset.go);
-      return;
-    }
-
-    if (control.dataset.payment) {
-      selectPayment(control);
-      return;
-    }
-
-    if (control.dataset.action) {
-      handleAction(control.dataset.action);
+    if (action === "increase") {
+      quantity += 1;
+      localStorage.setItem("quantity", quantity);
+      updateOrderInformation();
+    } else if (action === "decrease") {
+      quantity = Math.max(1, quantity - 1);
+      localStorage.setItem("quantity", quantity);
+      updateOrderInformation();
+    } else if (action === "full-menu") {
+      var fullMenu = document.querySelector("#full-menu");
+      if (fullMenu) fullMenu.scrollIntoView({ behavior: "smooth" });
+    } else if (action === "sign-out") {
+      localStorage.setItem("loggedIn", "false");
+    } else if (action === "forgot") {
+      alert("Password reset instructions would be sent by email.");
+    } else if (action === "register") {
+      alert("Demo registration is ready to use.");
     }
   });
 
-  document.addEventListener("change", function (event) {
-    const changedInput = event.target;
-
-    if (!(changedInput instanceof HTMLInputElement)) {
-      return;
+  // Highlight saved payment button on delivery page load
+  var savedPayBtn = document.querySelector('[data-payment="' + payment + '"]');
+  if (savedPayBtn) {
+    var payBtns = document.querySelectorAll("[data-payment]");
+    for (var i = 0; i < payBtns.length; i++) {
+      payBtns[i].classList.toggle("selected", payBtns[i] === savedPayBtn);
     }
+  }
 
-    if (changedInput === wholeEggInput) {
-      state.wholeEgg = changedInput.checked;
-    }
+  // 6. Save login state when login form submits
+  var loginForm = document.querySelector("[data-login-form]");
+  if (loginForm) {
+    loginForm.addEventListener("submit", function () {
+      localStorage.setItem("loggedIn", "true");
+    });
+  }
 
-    if (changedInput === halfEggInput) {
-      state.halfEgg = changedInput.checked;
-    }
-
-    updateOrderInformation();
-  });
-
-  document.addEventListener("submit", function (event) {
-    const submittedForm = event.target;
-
-    if (!(submittedForm instanceof HTMLFormElement)) {
-      return;
-    }
-
-    event.preventDefault();
-
-    if (submittedForm.matches("[data-login-form]")) {
-      state.loggedIn = true;
-      showPage("account");
-      return;
-    }
-
-    if (submittedForm.id === "delivery-form") {
-      showPage("confirmation");
-    }
-  });
-
-  showPage("home", false);
+  // Run once on load
+  updateOrderInformation();
 });
