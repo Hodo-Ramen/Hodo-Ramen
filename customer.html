@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in to The Hodō Club.">
+  <title>Customer Login — Hodō Ramen</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand" aria-label="Hodō Ramen home">
+        <img src="assets/58672.png" alt="Hodō Ramen logo">
+        <span>
+          <strong>HODŌ RAMEN</strong>
+          <small>AUTHENTIC JAPANESE CUISINE</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="about.html">About us</a>
+        <a href="location.html">Find us</a>
+        <a href="delivery.html">Delivery</a>
+      </nav>
+
+      <a href="customer.html" class="dark-button account-button">
+        Log in / Join the club ↗
+      </a>
+    </header>
+
+    <main>
+      <section class="site-page login-layout page-dissolve" data-page="customer">
+        <div class="login-art customer-art">
+          <p class="eyebrow">THE HODŌ CLUB</p>
+          <h1>YOUR USUAL.<br>WITH PERKS.</h1>
+          <p>
+            Earn points with every order.<br>
+            Make your next bowl even more rewarding.
+          </p>
+        </div>
+
+        <form class="login-form" data-login-form action="account.html">
+          <div class="role-tabs">
+            <a href="customer.html" class="selected">Customer</a>
+            <a href="admin.html">Admin</a>
+          </div>
+
+          <h1>WELCOME BACK.</h1>
+
+          <label>
+            Email address
+            <input type="email" value="alf@example.com" placeholder="Tap to use alf@example.com" required>
+          </label>
+
+          <label>
+            Password
+            <input type="password" placeholder="Tap to use password" required>
+          </label>
+
+          <div class="form-row">
+            <label class="check-label">
+              <input type="checkbox"> Remember me
+            </label>
+            <button type="button" class="text-link" data-action="forgot">
+              Forgot password?
+            </button>
+          </div>
+
+          <button type="submit" class="primary-button">Login account ↗</button>
+
+          <p class="muted">New here? Create an account and start earning.</p>
+          <button type="button" class="text-link" data-action="register">
+            Create an account ↗
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a href="index.html" class="brand brand-light" aria-label="Hodō Ramen home">
+          <img src="assets/58672.png" alt="Hodō Ramen logo">
+          <span>
+            <strong>HODŌ RAMEN</strong>
+            <small>AUTHENTIC JAPANESE CUISINE</small>
+          </span>
+        </a>
+
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="about.html">About us</a>
+          <a href="location.html">Find us</a>
+          <a href="delivery.html">Delivery</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HODŌ Ramen</span>
+        <span>DINE IN · TAKE OUT · DELIVERY</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

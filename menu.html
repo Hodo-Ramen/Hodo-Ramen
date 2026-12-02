@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the Hodō Ramen menu — authentic Japanese cuisine in Manila.">
+  <title>Menu — Hodō Ramen</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="site-header">
+      <a href="index.html" class="brand" aria-label="Hodō Ramen home">
+        <img src="assets/58672.png" alt="Hodō Ramen logo">
+        <span>
+          <strong>HODŌ RAMEN</strong>
+          <small>AUTHENTIC JAPANESE CUISINE</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="active">Menu</a>
+        <a href="about.html">About us</a>
+        <a href="location.html">Find us</a>
+        <a href="delivery.html">Delivery</a>
+      </nav>
+
+      <a href="customer.html" class="dark-button account-button">
+        Log in / Join the club ↗
+      </a>
+    </header>
+
+    <main>
+      <section class="site-page section menu-page page-dissolve" data-page="menu">
+        <p class="eyebrow">START WITH OUR BEST SELLERS</p>
+        <h1>THE HODŌ MENU</h1>
+        <p class="muted">
+          Tonkotsu (Bone Marrow), Karaage, and Tonkatsu. Explore our best sellers, then discover the full menu.
+        </p>
+
+        <!-- Category Buttons -->
+        <div class="category-tabs">
+          <button type="button" data-action="full-menu">All</button>
+          <button type="button" data-action="full-menu">Ramen</button>
+          <button type="button" data-action="full-menu">Rice</button>
+          <button type="button" data-action="full-menu">Curry</button>
+          <button type="button" data-action="full-menu">Snacks</button>
+          <button type="button" data-action="full-menu">Extras</button>
+        </div>
+
+        <!-- Featured Menu Showcase -->
+        <div class="menu-showcase">
+          <div class="physical-menu">
+            <img src="assets/57df8.png" alt="Original in-store Hodō menu">
+            <p class="eyebrow">THE ORIGINAL IN-STORE MENU</p>
+            <p>
+              Your familiar favorites, now online.<br>
+              Browse the full menu below.
+            </p>
+          </div>
+
+          <a href="product.html" class="dish-card">
+            <img src="assets/25c86.png" alt="Tonkotsu (Bone Marrow)">
+            <div>
+              <strong>Tonkotsu (Bone Marrow)</strong>
+              <b>₱188</b>
+              <small>BEST SELLER · Ramen</small>
+              <span>View item ↗</span>
+            </div>
+          </a>
+
+          <a href="product.html" class="dish-card">
+            <img src="assets/2d52e.png" alt="Karaage">
+            <div>
+              <strong>Karaage</strong>
+              <b>₱168</b>
+              <small>BEST SELLER · Chicken rice meal</small>
+              <span>View item ↗</span>
+            </div>
+          </a>
+
+          <a href="product.html" class="dish-card">
+            <img src="assets/612d3.png" alt="Tonkatsu">
+            <div>
+              <strong>Tonkatsu</strong>
+              <b>₱138</b>
+              <small>BEST SELLER · Pork rice meal</small>
+              <span>View item ↗</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Full Menu Price List -->
+        <h2 id="full-menu">ALL YOUR FAVORITES. ONE MENU.</h2>
+
+        <div class="price-columns">
+          <!-- Ramen List -->
+          <div class="price-card">
+            <h3>RAMEN</h3>
+            <a href="product.html"><span>Tonkotsu (Bone Marrow)</span><b>₱188</b></a>
+            <a href="product.html"><span>Tantanmen</span><b>₱188</b></a>
+            <a href="product.html"><span>Tonkatsu Ramen</span><b>₱178</b></a>
+            <a href="product.html"><span>Tonkotsu Shoyu</span><b>₱158</b></a>
+            <a href="product.html"><span>Miso Ramen</span><b>₱158</b></a>
+            <a href="product.html"><span>Torigara</span><b>₱158</b></a>
+          </div>
+
+          <!-- Rice Meals List -->
+          <div class="price-card">
+            <h3>RICE MEALS</h3>
+            <a href="product.html"><span>Pork · Tonkatsu</span><b>₱138</b></a>
+            <a href="product.html"><span>Pork · Katsudon</span><b>₱138</b></a>
+            <a href="product.html"><span>Pork · Omu Rice</span><b>₱128</b></a>
+            <a href="product.html"><span>Beef · Misono</span><b>₱168</b></a>
+            <a href="product.html"><span>Beef · Gyudon</span><b>₱158</b></a>
+            <a href="product.html"><span>Chicken · Karaage</span><b>₱168</b></a>
+            <a href="product.html"><span>Chicken · Teriyaki</span><b>₱168</b></a>
+          </div>
+
+          <!-- Curry & Snacks List -->
+          <div class="price-card">
+            <h3>CURRY RICE &amp; SNACKS</h3>
+            <a href="product.html"><span>Beef Curry</span><b>₱168</b></a>
+            <a href="product.html"><span>Katsu Curry</span><b>₱158</b></a>
+            <a href="product.html"><span>Curry Omu Rice</span><b>₱168</b></a>
+            <a href="product.html"><span>Gyoza</span><b>₱98</b></a>
+            <a href="product.html"><span>Okonomiyaki</span><b>₱138</b></a>
+            <a href="product.html"><span>Yakisoba</span><b>₱128</b></a>
+            <a href="product.html"><span>Chahan</span><b>₱98</b></a>
+          </div>
+        </div>
+
+        <!-- Add-ons -->
+        <div class="addons">
+          <h3>MAKE IT YOURS / ADD-ONS</h3>
+          <div>
+            <p><span>Extra egg · half</span><b>₱8</b></p>
+            <p><span>Extra egg · whole</span><b>₱15</b></p>
+            <p><span>Extra rice</span><b>₱20</b></p>
+            <p><span>Japanese mayo</span><b>₱28</b></p>
+            <p><span>Tonkatsu sauce</span><b>₱28</b></p>
+            <p><span>Cabbage salad</span><b>₱58</b></p>
+          </div>
+        </div>
+
+        <a href="delivery.html" class="primary-button">
+          Start your delivery order ↗
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a href="index.html" class="brand brand-light" aria-label="Hodō Ramen home">
+          <img src="assets/58672.png" alt="Hodō Ramen logo">
+          <span>
+            <strong>HODŌ RAMEN</strong>
+            <small>AUTHENTIC JAPANESE CUISINE</small>
+          </span>
+        </a>
+
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="about.html">About us</a>
+          <a href="location.html">Find us</a>
+          <a href="delivery.html">Delivery</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HODŌ Ramen</span>
+        <span>DINE IN · TAKE OUT · DELIVERY</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
