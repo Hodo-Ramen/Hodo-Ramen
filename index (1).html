@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hodō Ramen — authentic Japanese cuisine in Manila.">
+    <title>Hodō Ramen</title>
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <button class="brand" data-go="home" aria-label="Hodō Ramen home">
+          <img src="assets/58672.png" alt="Hodō Ramen logo">
+          <span><strong>HODŌ RAMEN</strong><small>AUTHENTIC JAPANESE CUISINE</small></span>
+        </button>
+        <nav aria-label="Main navigation">
+          <button data-go="home">Home</button>
+          <button data-go="menu">Menu</button>
+          <button data-go="about">About us</button>
+          <button data-go="location">Find us</button>
+          <button data-go="delivery">Delivery</button>
+        </nav>
+        <button class="dark-button account-button" data-action="account">Log in / Join the club ↗</button>
+      </header>
+
+      <main>
+        <div class="site-page page-dissolve" data-page="home">
+          <section class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">THE THREE HODŌ FAVORITES</p>
+              <h1>THE HODŌ<br>BEST SELLERS.</h1>
+              <p>Tonkotsu (Bone Marrow), Karaage, and Tonkatsu.<br>Your HODŌ favorites, all in one place.</p>
+              <button class="primary-button" data-go="menu">Explore the menu ↗</button>
+            </div>
+            <button class="hero-image" data-go="product" aria-label="View Tonkotsu">
+              <img src="assets/25c86.png" alt="Tonkotsu ramen">
+            </button>
+          </section>
+          <section class="section">
+            <div class="section-heading">
+              <div><p class="eyebrow">THE BEST OF HODŌ</p><h2>OUR THREE BEST SELLERS.</h2></div>
+              <button class="text-link" data-go="menu">View full menu ↗</button>
+            </div>
+            <div class="dish-grid">
+              <button class="dish-card" data-go="product"><img src="assets/25c86.png" alt="Tonkotsu (Bone Marrow)"><div><strong>Tonkotsu (Bone Marrow)</strong><b>₱188</b><small>BEST SELLER · Ramen</small><span>View item ↗</span></div></button>
+              <button class="dish-card" data-go="product"><img src="assets/2d52e.png" alt="Karaage"><div><strong>Karaage</strong><b>₱168</b><small>BEST SELLER · Chicken rice meal</small><span>View item ↗</span></div></button>
+              <button class="dish-card" data-go="product"><img src="assets/612d3.png" alt="Tonkatsu"><div><strong>Tonkatsu</strong><b>₱138</b><small>BEST SELLER · Pork rice meal</small><span>View item ↗</span></div></button>
+            </div>
+          </section>
+          <section class="story-band">
+            <div><p class="eyebrow">A LITTLE ABOUT US</p><h2>NOT JUST RAMEN.<br>ALL ABOUT OUR WORK.</h2></div>
+            <div><p>We believe a great bowl brings people together. That’s why we take our time with the broth, choose every ingredient with care, and always save you a seat.</p><button class="text-link" data-go="about">Get to know our kitchen ↗</button></div>
+          </section>
+          <section class="club-band"><div><h2>BOWL. EARN. REPEAT.</h2><p>Join the HODŌ Club. Earn 1 point for every ₱40 spent.</p></div><button class="dark-button" data-go="customer">Join the club ↗</button></section>
+        </div>
+
+        <section class="site-page section menu-page page-dissolve" data-page="menu" hidden>
+          <p class="eyebrow">START WITH OUR BEST SELLERS</p>
+          <h1>THE HODŌ MENU</h1>
+          <p class="muted">Tonkotsu (Bone Marrow), Karaage, and Tonkatsu. Explore our best sellers, then discover the full menu.</p>
+          <div class="category-tabs">
+            <button data-action="full-menu">All</button><button data-action="full-menu">Ramen</button><button data-action="full-menu">Rice</button>
+            <button data-action="full-menu">Curry</button><button data-action="full-menu">Snacks</button><button data-action="full-menu">Extras</button>
+          </div>
+          <div class="menu-showcase">
+            <div class="physical-menu"><img src="assets/57df8.png" alt="Original in-store Hodō menu"><p class="eyebrow">THE ORIGINAL IN-STORE MENU</p><p>Your familiar favorites, now online.<br>Browse the full menu below.</p></div>
+            <button class="dish-card" data-go="product"><img src="assets/25c86.png" alt="Tonkotsu (Bone Marrow)"><div><strong>Tonkotsu (Bone Marrow)</strong><b>₱188</b><small>BEST SELLER · Ramen</small><span>View item ↗</span></div></button>
+            <button class="dish-card" data-go="product"><img src="assets/2d52e.png" alt="Karaage"><div><strong>Karaage</strong><b>₱168</b><small>BEST SELLER · Chicken rice meal</small><span>View item ↗</span></div></button>
+            <button class="dish-card" data-go="product"><img src="assets/612d3.png" alt="Tonkatsu"><div><strong>Tonkatsu</strong><b>₱138</b><small>BEST SELLER · Pork rice meal</small><span>View item ↗</span></div></button>
+          </div>
+          <h2 id="full-menu">ALL YOUR FAVORITES. ONE MENU.</h2>
+          <div class="price-columns">
+            <div class="price-card">
+              <h3>RAMEN</h3>
+              <button data-go="product"><span>Tonkotsu (Bone Marrow)</span><b>₱188</b></button><button data-go="product"><span>Tantanmen</span><b>₱188</b></button>
+              <button data-go="product"><span>Tonkatsu Ramen</span><b>₱178</b></button><button data-go="product"><span>Tonkotsu Shoyu</span><b>₱158</b></button>
+              <button data-go="product"><span>Miso Ramen</span><b>₱158</b></button><button data-go="product"><span>Torigara</span><b>₱158</b></button>
+            </div>
+            <div class="price-card">
+              <h3>RICE MEALS</h3>
+              <button data-go="product"><span>Pork · Tonkatsu</span><b>₱138</b></button><button data-go="product"><span>Pork · Katsudon</span><b>₱138</b></button>
+              <button data-go="product"><span>Pork · Omu Rice</span><b>₱128</b></button><button data-go="product"><span>Beef · Misono</span><b>₱168</b></button>
+              <button data-go="product"><span>Beef · Gyudon</span><b>₱158</b></button><button data-go="product"><span>Chicken · Karaage</span><b>₱168</b></button>
+              <button data-go="product"><span>Chicken · Teriyaki</span><b>₱168</b></button>
+            </div>
+            <div class="price-card">
+              <h3>CURRY RICE &amp; SNACKS</h3>
+              <button data-go="product"><span>Beef Curry</span><b>₱168</b></button><button data-go="product"><span>Katsu Curry</span><b>₱158</b></button>
+              <button data-go="product"><span>Curry Omu Rice</span><b>₱168</b></button><button data-go="product"><span>Gyoza</span><b>₱98</b></button>
+              <button data-go="product"><span>Okonomiyaki</span><b>₱138</b></button><button data-go="product"><span>Yakisoba</span><b>₱128</b></button>
+              <button data-go="product"><span>Chahan</span><b>₱98</b></button>
+            </div>
+          </div>
+          <div class="addons"><h3>MAKE IT YOURS / ADD-ONS</h3><div>
+            <p><span>Extra egg · half</span><b>₱8</b></p><p><span>Extra egg · whole</span><b>₱15</b></p><p><span>Extra rice</span><b>₱20</b></p>
+            <p><span>Japanese mayo</span><b>₱28</b></p><p><span>Tonkatsu sauce</span><b>₱28</b></p><p><span>Cabbage salad</span><b>₱58</b></p>
+          </div></div>
+          <button class="primary-button" data-go="delivery">Start your delivery order ↗</button>
+        </section>
+
+        <section class="site-page section product-page page-dissolve" data-page="product" hidden>
+          <button class="back-link" data-go="menu">← Back to the menu</button>
+          <div class="product-grid">
+            <img class="product-image" src="assets/25c86.png" alt="Tonkotsu bone marrow ramen">
+            <div class="product-info">
+              <p class="eyebrow">The BEST Sellers</p><h1>TONKOTSU<br>(BONE MARROW)</h1><div class="price">₱188</div>
+              <p>Our bone marrow ramen bowl. Choose your extras below and enjoy your HODŌ favorite.</p>
+              <small>For ingredients and allergens, please contact the store.</small><hr><b class="field-title">MAKE IT YOURS</b>
+              <div class="extras">
+                <label><input type="checkbox" id="whole-egg"> Whole egg&nbsp; +₱15</label>
+                <label><input type="checkbox" id="half-egg"> Half egg&nbsp; +₱8</label>
+              </div>
+              <div class="order-controls"><div class="stepper"><button data-action="decrease">−</button><b data-bind="quantity">1</b><button data-action="increase">+</button></div><button class="primary-button" data-go="delivery" data-bind="add-total">Add to order · ₱188</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="site-page login-layout page-dissolve" data-page="customer" hidden>
+          <div class="login-art customer-art"><p class="eyebrow">THE HODŌ CLUB</p><h1>YOUR USUAL.<br>WITH PERKS.</h1><p>Earn points with every order.<br>Make your next bowl even more rewarding.</p></div>
+          <form class="login-form" data-login-form>
+            <div class="role-tabs"><button type="button" class="selected" data-go="customer">Customer</button><button type="button" data-go="admin">Admin</button></div>
+            <h1>WELCOME BACK.</h1>
+            <label>Email address<input required type="email" value="alf@example.com" placeholder="Tap to use alf@example.com"></label>
+            <label>Password<input required type="password" placeholder="Tap to use password"></label>
+            <div class="form-row"><label class="check-label"><input type="checkbox"> Remember me</label><button type="button" class="text-link" data-action="forgot">Forgot password?</button></div>
+            <button type="submit" class="primary-button">Login account ↗</button>
+            <p class="muted">New here? Create an account and start earning.</p><button type="button" class="text-link" data-action="register">Create an account ↗</button>
+          </form>
+        </section>
+
+        <section class="site-page login-layout page-dissolve" data-page="admin" hidden>
+          <div class="login-art admin-art"><p class="eyebrow">HODŌ / TEAM PORTAL</p><h1>BEHIND EVERY<br>GREAT BOWL.</h1><p>A little care behind the counter.<br>A lot of happiness on the table.</p></div>
+          <form class="login-form" data-login-form>
+            <div class="role-tabs"><button type="button" data-go="customer">Customer</button><button type="button" class="selected" data-go="admin">Admin</button></div>
+            <h1>WELCOME TEAM.</h1>
+            <label>Work email<input required type="email" placeholder="Tap to use alf@example.com"></label>
+            <label>Password<input required type="password" placeholder="Tap to use password"></label>
+            <div class="form-row"><label class="check-label"><input type="checkbox"> Remember me</label><button type="button" class="text-link" data-action="forgot">Forgot password?</button></div>
+            <button type="submit" class="primary-button">Login admin ↗</button>
+            <p class="muted">Need access? Contact your store administrator.</p><button type="button" class="text-link" data-go="customer">Back to customer sign-in ↗</button>
+          </form>
+        </section>
+
+        <section class="site-page section account-page page-dissolve" data-page="account" hidden>
+          <div class="account-title"><div><p class="eyebrow">MY HODŌ / ACCOUNT HOME</p><h1>GOOD TO SEE YOU, ALF!</h1><p>Your bowls, your rewards, your little corner of HODŌ.</p></div><div><small>Demo account</small><button class="outline-button" data-action="sign-out">Sign out</button></div></div>
+          <div class="account-grid">
+            <div class="rewards"><b>HODŌ CLUB</b><strong>180</strong><small>POINTS AVAILABLE</small><p>70 more points to your next reward.</p><progress max="250" value="180"></progress><div><small>0 POINTS</small><small>250 POINTS = ₱100 OFF</small></div></div>
+            <div class="hungry"><h2>HUNGRY ALREADY?</h2><img src="assets/25c86.png" alt="Tonkotsu ramen"><p>Your next bowl is waiting.</p><button class="primary-button" data-go="menu">Order delivery ↗</button></div>
+          </div>
+          <div class="steps"><div><h3>01 / EARN</h3><p>1 point for every ₱40 on food.</p></div><div><h3>02 / UNLOCK</h3><p>250 points gets you ₱100 off.</p></div><div><h3>03 / ENJOY</h3><p>Use your reward on a future order.</p></div></div>
+          <h2>YOUR DETAILS</h2>
+          <div class="details-grid">
+            <div><p class="eyebrow">CONTACT</p><p>Alfred Balatbat · Customer account<br>alf@example.com<br>Your contact details</p><button class="text-link">Edit profile ↗</button></div>
+            <div><p class="eyebrow">DELIVERY & PAYMENT</p><p>Blue St, Pinagbuhatan, Pasig<br>Preferred payment: GCash</p><button class="text-link">Manage details ↗</button></div>
+            <div><p class="eyebrow">LAST ORDER · COMPLETED</p><p>2 × Tonkotsu (Bone Marrow) · ₱376<br>Delivery · ₱60 &nbsp; Total · ₱436<br>+9 points earned</p><button class="text-link">View order history ↗</button></div>
+          </div>
+        </section>
+
+        <section class="site-page section delivery-page page-dissolve" data-page="delivery" hidden>
+          <p class="eyebrow">HODŌ, AT YOUR DOOR</p><h1>LET’S GET YOUR BOWL HOME.</h1><p class="muted">01&nbsp; Your details &nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp; 02&nbsp; Payment &nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp; 03&nbsp; Enjoy</p>
+          <form class="delivery-grid" id="delivery-form">
+            <div class="delivery-form">
+              <h2>01 / CONTACT DETAILS</h2>
+              <div class="two-fields"><label class="field">Full name<input required type="text" placeholder="Tap Full Name"></label><label class="field">Email address<input required type="email" placeholder="Tap to use alf@example.com"></label></div>
+              <label class="field">Phone number<input required type="tel" placeholder="Tap to use a mobile number"></label>
+              <h2>02 / DELIVERY ADDRESS</h2>
+              <label class="field">Street address<input required type="text" placeholder="Tap to load a sample delivery address"></label>
+              <div class="city-fields"><label class="field">City / municipality<input required type="text" placeholder="Sample city"></label><label class="field">Postal code<input required type="text" placeholder="0000"></label></div>
+              <label class="field">Delivery notes · optional<input type="text" placeholder="Landmark, gate code, or a note for your rider"></label>
+              <h2>03 / MODE OF PAYMENT</h2>
+              <div class="payment-options"><button type="button" class="selected" data-payment="GCash">GCash</button><button type="button" data-payment="Credit / debit card">Credit / debit card</button><button type="button" data-payment="Cash on delivery">Cash on delivery</button></div>
+              <p class="muted">Choose a payment method above.</p>
+            </div>
+            <aside class="order-summary"><h2>YOUR ORDER</h2><img src="assets/25c86.png" alt="Tonkotsu ramen"><h3>Tonkotsu (Bone Marrow)</h3>
+              <p><span>Quantity</span><b data-bind="quantity">1</b></p><p><span>Food + selected extras</span><b data-bind="food-total">₱188</b></p>
+              <p><span>Delivery fee · sample</span><b>₱60</b></p><p><span>Total</span><b data-bind="order-total">₱248</b></p><p><span>Payment</span><b data-bind="payment">GCash</b></p>
+              <button type="submit" class="primary-button">Place order ↗</button><button type="button" class="text-link" data-go="menu">← Change dish</button>
+            </aside>
+          </form>
+        </section>
+
+        <div class="site-page about-page page-dissolve" data-page="about" hidden>
+          <div class="section intro"><p class="eyebrow">OUR STORY</p><h1>GOOD THINGS TAKE A LITTLE TIME.</h1></div>
+          <div class="story-row section"><img src="assets/de98a.png" alt="Ramen being prepared"><div><p class="eyebrow">01 / THE BOWL</p><h2>SLOW COOKED.<br>FULL OF SOUL.</h2><p>Every bite is a taste of authentic Japanese dining served fresh here in Manila! We take pride in our restaurant to give you the finest food you will ever taste!</p></div></div>
+          <div class="story-row section tinted"><img src="assets/ade14.png" alt="The Hodō Ramen restaurant and family"><div><p class="eyebrow">02 / THE HOUSE</p><h2>THERE’S A SEAT<br>FOR YOU HERE.</h2><p>Hodō means Sidewalk, so we want to give you a path for a quick lunch, a long catch-up, or dinner for one. Our table is for all of it. Come hungry and make yourself at home.</p><button class="text-link" data-go="location">Find your way to HODŌ ↗</button></div></div>
+          <div class="values section"><div><h3>BROTH WITH DEPTH</h3><p>Patiently simmered. Never rushed.</p></div><div><h3>FRESH, EVERY DAY</h3><p>Thoughtfully chosen ingredients.</p></div><div><h3>ALWAYS A WARM WELCOME</h3><p>Good bowls are better together.</p></div></div>
+        </div>
+
+        <section class="site-page section location-page page-dissolve" data-page="location" hidden>
+          <p class="eyebrow">WHERE TO FIND US</p><h1>OUR LOCATION</h1>
+          <div class="location-grid">
+            <div><h2>HODŌ RAMEN</h2><p class="eyebrow">STORE LOCATION</p><h3>1284 Lardizabal Street, Sampaloc,<br>1008 Manila, Philippines</h3><p class="eyebrow">OPENING HOURS</p><p>Monday to Saturday: 12:00pm to 10:00pm<br>Sunday: 6:00pm - 11:00pm</p><img src="assets/ade14.png" alt="Hodō Ramen storefront"></div>
+            <div><div class="map-placeholder"><span>GOOGLE MAPS · EMBED PREVIEW</span><div><h2>GOOGLE API MAP</h2><p>Replace with your store’s Google Maps pin.</p></div><img src="assets/b9a81.svg" alt="Location pin"></div><a class="primary-button" href="https://maps.google.com" target="_blank" rel="noreferrer">Open in Google Maps ↗</a></div>
+          </div>
+          <div class="contact-strip"><div><h3>GIVE US A CALL</h3><a href="tel:09198869449">09198869449</a><p>For orders and store inquiries.</p></div><div><h3>SAY HELLO ONLINE</h3><a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook ↗</a><p>Follow us on Facebook.</p></div><div><h3>DROP US A NOTE</h3><a href="mailto:arasantos101@gmail.com">arasantos101@gmail.com</a><p>We’d love to hear from you.</p></div></div>
+        </section>
+
+        <section class="site-page confirmation-page page-dissolve" data-page="confirmation" hidden>
+          <div class="confirmation-card"><p class="eyebrow">DEMO ORDER PLACED</p><h1>THANKS FOR<br>ORDERING HODŌ.</h1><h3>Tonkotsu (Bone Marrow)</h3>
+            <p><span>Quantity</span><b data-bind="quantity">1</b></p><p><span>Food + extras</span><b data-bind="food-total">₱188</b></p>
+            <p><span>Order total · incl. ₱60 delivery</span><b data-bind="order-total">₱248</b></p><p><span>Payment selected</span><b data-bind="payment">GCash</b></p>
+            <small>Loyalty points are awarded after completed delivery.</small><button class="primary-button" data-go="menu">Back to menu</button><button class="outline-button" data-action="account">My account</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <button class="brand brand-light" data-go="home" aria-label="Hodō Ramen home"><img src="assets/58672.png" alt="Hodō Ramen logo"><span><strong>HODŌ RAMEN</strong><small>AUTHENTIC JAPANESE CUISINE</small></span></button>
+          <nav><button data-go="home">Home</button><button data-go="menu">Menu</button><button data-go="about">About us</button><button data-go="location">Find us</button><button data-go="delivery">Delivery</button></nav>
+        </div>
+        <div class="footer-bottom"><span>© 2026 HODŌ Ramen</span><span>DINE IN · TAKE OUT · DELIVERY</span></div>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
