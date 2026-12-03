@@ -1,19 +1,16 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // 1. Load saved state from localStorage (or use defaults)
   var loggedIn = localStorage.getItem("loggedIn") === "true";
   var quantity = Number(localStorage.getItem("quantity")) || 1;
   var wholeEgg = localStorage.getItem("wholeEgg") === "true";
   var halfEgg = localStorage.getItem("halfEgg") === "true";
   var payment = localStorage.getItem("payment") || "GCash";
 
-  // 2. Update header account button text & link
   var accountBtn = document.querySelector(".account-button");
   if (accountBtn) {
     accountBtn.textContent = loggedIn ? "My account ↗" : "Log in / Join the club ↗";
     accountBtn.setAttribute("href", loggedIn ? "account.html" : "customer.html");
   }
 
-  // 3. Calculate and display order totals across pages
   function updateOrderInformation() {
     var bowlPrice = 188;
     if (wholeEgg) bowlPrice += 15;
@@ -36,7 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // 4. Product page: Egg checkboxes & quantity stepper
   var wholeEggInput = document.querySelector("#whole-egg");
   var halfEggInput = document.querySelector("#half-egg");
 
@@ -58,12 +54,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 5. Handle button clicks (quantity, payment, category scroll, demo alerts)
   document.addEventListener("click", function (event) {
     var button = event.target.closest("[data-action], [data-payment]");
     if (!button) return;
 
-    // Payment selection on delivery.html
     if (button.dataset.payment) {
       payment = button.dataset.payment;
       localStorage.setItem("payment", payment);
@@ -76,7 +70,6 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Other actions
     var action = button.dataset.action;
 
     if (action === "increase") {
@@ -99,7 +92,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Highlight saved payment button on delivery page load
   var savedPayBtn = document.querySelector('[data-payment="' + payment + '"]');
   if (savedPayBtn) {
     var payBtns = document.querySelectorAll("[data-payment]");
@@ -108,14 +100,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // 6. Save login state when login form submits
   var loginForm = document.querySelector("[data-login-form]");
   if (loginForm) {
     loginForm.addEventListener("submit", function () {
       localStorage.setItem("loggedIn", "true");
     });
   }
-
-  // Run once on load
   updateOrderInformation();
 });
