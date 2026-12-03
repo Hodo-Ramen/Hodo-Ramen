@@ -982,9 +982,9 @@ p { margin: 0; line-height: 1.35; }
   object-fit: cover;
 }
 
-.map-placeholder {
+.map-container {
   position: relative;
-  height: 520px;
+  aspect-ratio: 16/10;
   overflow: hidden;
   border-radius: 6px;
   background-color: #e4e1db;
@@ -993,30 +993,10 @@ p { margin: 0; line-height: 1.35; }
     linear-gradient(0deg, transparent 43%, #fff 43%, #fff 52%, transparent 52%);
 }
 
-.map-placeholder > span {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  padding: 14px;
-  background: white;
-  font-size: 9px;
-}
-
-.map-placeholder > div {
-  position: absolute;
-  top: 180px;
-  right: 0;
-  left: 150px;
-  padding: 28px;
-  background: white;
-}
-
-.map-placeholder > img {
-  position: absolute;
-  top: 310px;
-  left: 50%;
-  width: 44px;
-  height: 56px;
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .location-grid > div:last-child > .primary-button {
