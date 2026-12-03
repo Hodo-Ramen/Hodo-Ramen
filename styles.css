@@ -984,6 +984,8 @@ p { margin: 0; line-height: 1.35; }
 
 .map-container {
   position: relative;
+  width: 100%;
+  min-height; 400px;
   aspect-ratio: 16/10;
   overflow: hidden;
   border-radius: 6px;
@@ -994,6 +996,7 @@ p { margin: 0; line-height: 1.35; }
 }
 
 .map-container iframe {
+  position: absolute;
   width: 100%;
   height: 100%;
   display: block;
@@ -1078,6 +1081,7 @@ p { margin: 0; line-height: 1.35; }
   .hero, .dish-grid, .price-columns, .account-grid, .details-grid,
   .delivery-grid, .location-grid, .product-grid, .login-layout, .story-row {
     grid-template-columns: 1fr;
+    gap: 32;
   }
 
   .hero-copy { padding: 55px 24px; }
