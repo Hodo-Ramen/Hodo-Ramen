@@ -1,4 +1,4 @@
-/* ==================== 1. FONTS & BASE STYLES ==================== */
+/* ==================== FONTS & BASE STYLES ==================== */
 @font-face {
   font-family: "Bebas Neue:Regular";
   src: url("https://static.figma.com/font/BebasNeue-Regular_1") format("woff2");
@@ -73,7 +73,7 @@ main {
   padding: 40px 0;
 }
 
-/* ==================== 2. TYPOGRAPHY & BUTTONS ==================== */
+/* ==================== TYPOGRAPHY & BUTTONS ==================== */
 h1, h2, h3 {
   margin: 0;
   font-family: "Bebas Neue:Regular", sans-serif;
@@ -97,7 +97,7 @@ p { margin: 0; line-height: 1.35; }
   color: #6b625e;
 }
 
-/* Shared button styles (works on both <button> and <a>) */
+/* Shared button styles */
 .dark-button,
 .primary-button,
 .outline-button {
@@ -154,7 +154,7 @@ p { margin: 0; line-height: 1.35; }
   font-size: 13px;
 }
 
-/* ==================== 3. HEADER & NAVIGATION ==================== */
+/* ==================== HEADER & NAVIGATION ==================== */
 .site-header {
   display: grid;
   grid-template-columns: 330px 1fr 280px;
@@ -233,7 +233,7 @@ p { margin: 0; line-height: 1.35; }
   width: 280px;
 }
 
-/* ==================== 4. HOME PAGE ==================== */
+/* ==================== HOME PAGE ==================== */
 .hero {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -357,7 +357,7 @@ p { margin: 0; line-height: 1.35; }
   width: 240px;
 }
 
-/* ==================== 5. MENU PAGE ==================== */
+/* ==================== MENU PAGE ==================== */
 .menu-page > h1 {
   margin-bottom: 8px;
 }
@@ -469,7 +469,7 @@ p { margin: 0; line-height: 1.35; }
   width: 100%;
 }
 
-/* ==================== 6. PRODUCT DETAILS PAGE ==================== */
+/* ==================== PRODUCT DETAILS PAGE ==================== */
 .product-grid {
   display: grid;
   grid-template-columns: 1fr 0.9fr;
@@ -556,7 +556,7 @@ p { margin: 0; line-height: 1.35; }
   background: white;
 }
 
-/* ==================== 7. LOGIN & ACCOUNT PAGES ==================== */
+/* ==================== LOGIN & ACCOUNT PAGES ==================== */
 .login-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -783,7 +783,7 @@ p { margin: 0; line-height: 1.35; }
   margin-top: 45px;
 }
 
-/* ==================== 8. DELIVERY & CONFIRMATION ==================== */
+/* ==================== DELIVERY & CONFIRMATION ==================== */
 .delivery-page > h1 {
   margin-bottom: 8px;
 }
@@ -898,7 +898,7 @@ p { margin: 0; line-height: 1.35; }
   margin-top: 14px;
 }
 
-/* ==================== 9. ABOUT & LOCATION PAGES ==================== */
+/* ==================== ABOUT & LOCATION PAGES ==================== */
 .about-page .intro {
   padding-top: 45px;
   padding-bottom: 85px;
@@ -1031,7 +1031,7 @@ p { margin: 0; line-height: 1.35; }
   font-size: 12px;
 }
 
-/* ==================== 10. FOOTER ==================== */
+/* ==================== FOOTER ==================== */
 .site-footer {
   padding: 38px max(24px, calc((100vw - 1320px) / 2)) 26px;
   background: #252525;
@@ -1069,7 +1069,7 @@ p { margin: 0; line-height: 1.35; }
   font-size: 11px;
 }
 
-/* ==================== 11. RESPONSIVE BREAKPOINTS ==================== */
+
 @media (max-width: 900px) {
   .site-header { grid-template-columns: 1fr auto; padding: 16px 0; }
   .site-header nav { grid-column: 1 / -1; grid-row: 2; order: 3; min-height: 56px; gap: 20px; overflow-x: auto; }
