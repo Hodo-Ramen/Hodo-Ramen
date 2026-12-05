@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Order Hodō Ramen delivery in Manila.">
   <title>Delivery — Hodō Ramen</title>
-  <link rel="icon" href="favicon.png">
+  <link rel="icon" href="assets/58672.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -42,45 +42,45 @@
           01&nbsp; Your details &nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp; 02&nbsp; Payment &nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp; 03&nbsp; Enjoy
         </p>
 
-        <form class="delivery-grid" id="delivery-form" action="confirmation.html">
+        <form class="delivery-grid" id="delivery-form">
           <div class="delivery-form">
             <h2>01 / CONTACT DETAILS</h2>
             <div class="two-fields">
               <label class="field">
                 Full name
-                <input type="text" placeholder="Tap Full Name" required>
+                <input type="text" name="full_name" placeholder="Miguel Reyes" required>
               </label>
               <label class="field">
                 Email address
-                <input type="email" placeholder="Tap to use alf@example.com" required>
+                <input type="email" name="email" placeholder="miguel.reyes@gmail.com" required>
               </label>
             </div>
 
             <label class="field">
               Phone number
-              <input type="tel" placeholder="Tap to use a mobile number" required>
+              <input type="tel" name="phone_number" placeholder="09XXXXXXXXX" required>
             </label>
 
             <h2>02 / DELIVERY ADDRESS</h2>
             <label class="field">
               Street address
-              <input type="text" placeholder="Tap to load a sample delivery address" required>
+              <input type="text" name="street" placeholder="1282 Lardizabal St., Sampaloc" required>
             </label>
 
             <div class="city-fields">
               <label class="field">
                 City / municipality
-                <input type="text" placeholder="Sample city" required>
+                <input type="text" name="city" placeholder="Manila" required>
               </label>
               <label class="field">
                 Postal code
-                <input type="text" placeholder="0000" required>
+                <input type="text" name="postal" placeholder="1008" required>
               </label>
             </div>
 
             <label class="field">
               Delivery notes · optional
-              <input type="text" placeholder="Landmark, gate code, or a note for your rider">
+              <input type="text" name="notes" placeholder="Landmark, gate code, or spice level request">
             </label>
 
             <h2>03 / MODE OF PAYMENT</h2>
@@ -89,22 +89,16 @@
               <button type="button" data-payment="Credit / debit card">Credit / debit card</button>
               <button type="button" data-payment="Cash on delivery">Cash on delivery</button>
             </div>
-            <p class="muted">Choose a payment method above.</p>
+            <p class="muted">GCash: 09369567078 (EL*****N S.)</p>
           </div>
 
-          <!-- Order Summary Sidebar -->
           <aside class="order-summary">
-            <h2>YOUR ORDER</h2>
-            <img src="assets/25c86.png" alt="Tonkotsu ramen">
-            <h3>Tonkotsu (Bone Marrow)</h3>
+            <h2>YOUR CART</h2>
+            <div id="checkout-cart-items"></div>
 
             <p>
-              <span>Quantity</span>
-              <b data-bind="quantity">1</b>
-            </p>
-            <p>
-              <span>Food + selected extras</span>
-              <b data-bind="food-total">₱188</b>
+              <span>Food + extras</span>
+              <b data-bind="food-total">₱0</b>
             </p>
             <p>
               <span>Delivery fee · sample</span>
@@ -112,41 +106,23 @@
             </p>
             <p>
               <span>Total</span>
-              <b data-bind="order-total">₱248</b>
+              <b data-bind="order-total">₱60</b>
             </p>
             <p>
               <span>Payment</span>
               <b data-bind="payment">GCash</b>
             </p>
 
-            <button type="submit" class="primary-button">Place order ↗</button>
-            <a href="menu.html" class="text-link">← Change dish</a>
+            <button type="submit" class="primary-button" style="width: 100%; margin-top: 12px;">Place order ↗</button>
+            <a href="menu.html" class="text-link">← Add more dishes</a>
           </aside>
         </form>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-top">
-        <a href="index.html" class="brand brand-light" aria-label="Hodō Ramen home">
-          <img src="assets/58672.png" alt="Hodō Ramen logo">
-          <span>
-            <strong>HODŌ RAMEN</strong>
-            <small>AUTHENTIC JAPANESE CUISINE</small>
-          </span>
-        </a>
-
-        <nav>
-          <a href="index.html">Home</a>
-          <a href="menu.html">Menu</a>
-          <a href="about.html">About us</a>
-          <a href="location.html">Find us</a>
-          <a href="delivery.html">Delivery</a>
-        </nav>
-      </div>
-
       <div class="footer-bottom">
-        <span>© 2026 HODŌ Ramen</span>
+        <span>© 2026 HODŌ Ramen · 1282 Lardizabal St., Sampaloc, Manila</span>
         <span>DINE IN · TAKE OUT · DELIVERY</span>
       </div>
     </footer>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Log in to The Hodō Club.">
-  <title>Customer Login — Hodō Ramen</title>
-  <link rel="icon" href="favicon.png">
+  <meta name="description" content="Log in or join the Hodō Club.">
+  <title>Account Login — Hodō Ramen</title>
+  <link rel="icon" href="assets/58672.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -35,74 +35,84 @@
     </header>
 
     <main>
-      <section class="site-page login-layout page-dissolve" data-page="customer">
-        <div class="login-art customer-art">
-          <p class="eyebrow">THE HODŌ CLUB</p>
-          <h1>YOUR USUAL.<br>WITH PERKS.</h1>
-          <p>
-            Earn points with every order.<br>
-            Make your next bowl even more rewarding.
+      <section class="site-page section page-dissolve" data-page="customer">
+        <div class="auth-card" id="loginCard">
+          <p class="eyebrow">HODŌ CLUB ACCESS</p>
+          <h1>WELCOME BACK.</h1>
+          <p class="muted" style="margin-bottom: 20px;">
+            Sign in to check your points, view past bowls, or checkout faster.
+          </p>
+
+          <form id="loginForm">
+            <label class="field">
+              Email address
+              <input type="email" id="loginEmail" placeholder="miguel.reyes@gmail.com" required>
+            </label>
+
+            <label class="field">
+              Password
+              <div class="password-wrapper">
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)">Show</button>
+              </div>
+            </label>
+
+            <button type="submit" class="primary-button" style="width: 100%; margin-top: 6px;">
+              Log in ↗
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Don't have an account yet? <a href="#" onclick="showRegister(event)">Join the club</a>
           </p>
         </div>
 
-        <form class="login-form" data-login-form action="account.html">
-          <div class="role-tabs">
-            <a href="customer.html" class="selected">Customer</a>
-            <a href="admin.html">Admin</a>
-          </div>
+        <div class="auth-card" id="registerCard" style="display: none;">
+          <p class="eyebrow">JOIN THE HODŌ CLUB</p>
+          <h1>CREATE ACCOUNT.</h1>
+          <p class="muted" style="margin-bottom: 20px;">
+            Earn 1 point for every ₱40 spent on food.
+          </p>
 
-          <h1>WELCOME BACK.</h1>
-
-          <label>
-            Email address
-            <input type="email" placeholder="Tap to use alf@example.com" required>
-          </label>
-
-          <label>
-            Password
-            <input type="password" placeholder="Tap to use password" required>
-          </label>
-
-          <div class="form-row">
-            <label class="check-label">
-              <input type="checkbox"> Remember me
+          <form id="registerForm">
+            <label class="field">
+              Full name
+              <input type="text" id="regName" placeholder="Juan Dela Cruz" required>
             </label>
-            <button type="button" class="text-link" data-action="forgot">
-              Forgot password?
+
+            <label class="field">
+              Mobile number (PH)
+              <input type="tel" id="regContact" placeholder="09171234567" maxlength="11" required>
+            </label>
+
+            <label class="field">
+              Email address
+              <input type="email" id="regEmail" placeholder="juan@gmail.com" required>
+            </label>
+
+            <label class="field">
+              Password
+              <div class="password-wrapper">
+                <input type="password" id="regPassword" placeholder="Create a password" required>
+                <button type="button" class="toggle-password" onclick="togglePassword('regPassword', this)">Show</button>
+              </div>
+            </label>
+
+            <button type="submit" class="primary-button" style="width: 100%; margin-top: 6px;">
+              Create account ↗
             </button>
-          </div>
+          </form>
 
-          <button type="submit" class="primary-button">Login account ↗</button>
-
-          <p class="muted">New here? Create an account and start earning.</p>
-          <button type="button" class="text-link" data-action="register">
-            Create an account ↗
-          </button>
-        </form>
+          <p class="auth-switch">
+            Already a member? <a href="#" onclick="showLogin(event)">Log in</a>
+          </p>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-top">
-        <a href="index.html" class="brand brand-light" aria-label="Hodō Ramen home">
-          <img src="assets/58672.png" alt="Hodō Ramen logo">
-          <span>
-            <strong>HODŌ RAMEN</strong>
-            <small>AUTHENTIC JAPANESE CUISINE</small>
-          </span>
-        </a>
-
-        <nav>
-          <a href="index.html">Home</a>
-          <a href="menu.html">Menu</a>
-          <a href="about.html">About us</a>
-          <a href="location.html">Find us</a>
-          <a href="delivery.html">Delivery</a>
-        </nav>
-      </div>
-
       <div class="footer-bottom">
-        <span>© 2026 HODŌ Ramen</span>
+        <span>© 2026 HODŌ Ramen · 1282 Lardizabal St., Sampaloc, Manila</span>
         <span>DINE IN · TAKE OUT · DELIVERY</span>
       </div>
     </footer>

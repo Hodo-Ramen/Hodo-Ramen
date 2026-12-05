@@ -5,8 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explore the Hodō Ramen menu — authentic Japanese cuisine in Manila.">
   <title>Menu — Hodō Ramen</title>
-  <link rel="icon" href="favicon.png">
+  <link rel="icon" href="assets/58672.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .menu-section-block {
+      margin-top: 38px;
+    }
+    .menu-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #dcd6d0;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .menu-section-header h2 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .menu-section-header span {
+      font-size: 13px;
+      color: #6b625e;
+      font-weight: 700;
+    }
+    .dish-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #cd1420;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      z-index: 2;
+    }
+    .hodo-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(28, 25, 23, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .hodo-modal-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+    .hodo-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #6b625e;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .hodo-modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hodo-modal-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    @media (max-width: 768px) {
+      .hodo-modal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -36,137 +121,71 @@
 
     <main>
       <section class="site-page section menu-page page-dissolve" data-page="menu">
-        <p class="eyebrow">START WITH OUR BEST SELLERS</p>
+        <p class="eyebrow">AUTHENTIC JAPANESE FLAVORS · SAMPALOC, MANILA</p>
         <h1>THE HODŌ MENU</h1>
         <p class="muted">
-          Tonkotsu (Bone Marrow), Karaage, and Tonkatsu. Explore our best sellers, then discover the full menu.
+          Filter by category or click any dish below to customize your extras and add it to your cart.
         </p>
 
         <div class="category-tabs">
-          <button type="button" data-action="full-menu">All</button>
-          <button type="button" data-action="full-menu">Ramen</button>
-          <button type="button" data-action="full-menu">Rice</button>
-          <button type="button" data-action="full-menu">Curry</button>
-          <button type="button" data-action="full-menu">Snacks</button>
-          <button type="button" data-action="full-menu">Extras</button>
+          <button type="button" class="active" data-filter-grid="all">All (26)</button>
+          <button type="button" data-filter-grid="ramen">Ramen</button>
+          <button type="button" data-filter-grid="rice">Rice</button>
+          <button type="button" data-filter-grid="curry">Curry</button>
+          <button type="button" data-filter-grid="snacks">Snacks</button>
+          <button type="button" data-filter-grid="extras">Extras</button>
         </div>
 
-        <div class="menu-showcase">
-          <div class="physical-menu">
-            <img src="assets/57df8.png" alt="Original in-store Hodō menu">
-            <p class="eyebrow">THE ORIGINAL IN-STORE MENU</p>
-            <p>
-              Your familiar favorites, now online.<br>
-              Browse the full menu below.
-            </p>
-          </div>
+        <div id="full-menu-container"></div>
 
-          <a href="product.html" class="dish-card">
-            <img src="assets/25c86.png" alt="Tonkotsu (Bone Marrow)">
-            <div>
-              <strong>Tonkotsu (Bone Marrow)</strong>
-              <b>₱188</b>
-              <small>BEST SELLER · Ramen</small>
-              <span>View item ↗</span>
-            </div>
-          </a>
-
-          <a href="product.html" class="dish-card">
-            <img src="assets/2d52e.png" alt="Karaage">
-            <div>
-              <strong>Karaage</strong>
-              <b>₱168</b>
-              <small>BEST SELLER · Chicken rice meal</small>
-              <span>View item ↗</span>
-            </div>
-          </a>
-
-          <a href="product.html" class="dish-card">
-            <img src="assets/612d3.png" alt="Tonkatsu">
-            <div>
-              <strong>Tonkatsu</strong>
-              <b>₱138</b>
-              <small>BEST SELLER · Pork rice meal</small>
-              <span>View item ↗</span>
-            </div>
+        <div style="margin-top: 36px;">
+          <a href="delivery.html" class="primary-button">
+            Go to checkout ↗
           </a>
         </div>
-
-        <h2 id="full-menu">ALL YOUR FAVORITES. ONE MENU.</h2>
-
-        <div class="price-columns">
-          <div class="price-card">
-            <h3>RAMEN</h3>
-            <a href="product.html"><span>Tonkotsu (Bone Marrow)</span><b>₱188</b></a>
-            <a href="product.html"><span>Tantanmen</span><b>₱188</b></a>
-            <a href="product.html"><span>Tonkatsu Ramen</span><b>₱178</b></a>
-            <a href="product.html"><span>Tonkotsu Shoyu</span><b>₱158</b></a>
-            <a href="product.html"><span>Miso Ramen</span><b>₱158</b></a>
-            <a href="product.html"><span>Torigara</span><b>₱158</b></a>
-          </div>
-
-          <div class="price-card">
-            <h3>RICE MEALS</h3>
-            <a href="product.html"><span>Pork · Tonkatsu</span><b>₱138</b></a>
-            <a href="product.html"><span>Pork · Katsudon</span><b>₱138</b></a>
-            <a href="product.html"><span>Pork · Omu Rice</span><b>₱128</b></a>
-            <a href="product.html"><span>Beef · Misono</span><b>₱168</b></a>
-            <a href="product.html"><span>Beef · Gyudon</span><b>₱158</b></a>
-            <a href="product.html"><span>Chicken · Karaage</span><b>₱168</b></a>
-            <a href="product.html"><span>Chicken · Teriyaki</span><b>₱168</b></a>
-          </div>
-
-          <div class="price-card">
-            <h3>CURRY RICE &amp; SNACKS</h3>
-            <a href="product.html"><span>Beef Curry</span><b>₱168</b></a>
-            <a href="product.html"><span>Katsu Curry</span><b>₱158</b></a>
-            <a href="product.html"><span>Curry Omu Rice</span><b>₱168</b></a>
-            <a href="product.html"><span>Gyoza</span><b>₱98</b></a>
-            <a href="product.html"><span>Okonomiyaki</span><b>₱138</b></a>
-            <a href="product.html"><span>Yakisoba</span><b>₱128</b></a>
-            <a href="product.html"><span>Chahan</span><b>₱98</b></a>
-          </div>
-        </div>
-
-        <div class="addons">
-          <h3>ADD-ONS</h3>
-          <div>
-            <p><span>Extra egg · half</span><b>₱8</b></p>
-            <p><span>Extra egg · whole</span><b>₱15</b></p>
-            <p><span>Extra rice</span><b>₱20</b></p>
-            <p><span>Japanese mayo</span><b>₱28</b></p>
-            <p><span>Tonkatsu sauce</span><b>₱28</b></p>
-            <p><span>Cabbage salad</span><b>₱58</b></p>
-          </div>
-        </div>
-
-        <a href="delivery.html" class="primary-button">
-          Start your delivery order ↗
-        </a>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-top">
-        <a href="index.html" class="brand brand-light" aria-label="Hodō Ramen home">
-          <img src="assets/58672.png" alt="Hodō Ramen logo">
-          <span>
-            <strong>HODŌ RAMEN</strong>
-            <small>AUTHENTIC JAPANESE CUISINE</small>
-          </span>
-        </a>
+    <div id="item-modal" class="hodo-modal-overlay">
+      <div class="hodo-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="hodo-modal-close" id="close-modal" aria-label="Close">✕</button>
+        <div class="hodo-modal-grid">
+          <img id="modal-img" src="assets/25c86.png" alt="Selected dish">
+          <div class="modal-info">
+            <p class="eyebrow">HODŌ MENU ITEM</p>
+            <h2 id="modal-title">Tonkotsu (Bone Marrow)</h2>
+            <div id="modal-price" style="font-size: 24px; font-weight: 700; color: #cd1420; margin: 6px 0 10px;">₱188</div>
+            <p id="modal-desc" class="muted">Our signature bone marrow ramen bowl.</p>
 
-        <nav>
-          <a href="index.html">Home</a>
-          <a href="menu.html">Menu</a>
-          <a href="about.html">About us</a>
-          <a href="location.html">Find us</a>
-          <a href="delivery.html">Delivery</a>
-        </nav>
+            <hr style="margin: 14px 0; border: 0; border-top: 1px solid #dcd6d0;">
+            <strong style="font-size: 13px;">MAKE IT YOURS</strong>
+            <div class="extras">
+              <label class="check-label">
+                <input type="checkbox" id="whole-egg"> Whole egg (+₱15)
+              </label>
+              <label class="check-label">
+                <input type="checkbox" id="half-egg"> Half egg (+₱8)
+              </label>
+            </div>
+
+            <div class="order-controls">
+              <div class="stepper">
+                <button type="button" data-action="decrease">−</button>
+                <b data-bind="quantity">1</b>
+                <button type="button" data-action="increase">+</button>
+              </div>
+              <button type="button" id="add-to-cart-btn" class="primary-button" data-bind="add-total">
+                Add to cart · ₱188
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
 
+    <footer class="site-footer">
       <div class="footer-bottom">
-        <span>© 2026 HODŌ Ramen</span>
+        <span>© 2026 HODŌ Ramen · 1282 Lardizabal St., Sampaloc, Manila</span>
         <span>DINE IN · TAKE OUT · DELIVERY</span>
       </div>
     </footer>
