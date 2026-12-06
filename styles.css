@@ -658,7 +658,7 @@ textarea:focus {
     align-items: start;
 }
 
-.map-placeholder {
+.map-container {
     background-color: #efece6;
     border: 1px solid #dcd6d0;
     border-radius: 10px;
@@ -668,6 +668,20 @@ textarea:focus {
     flex-direction: column;
     justify-content: space-between;
     margin-bottom: 14px;
+}
+
+.map-embed {
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 16/10;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.map-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 .confirmation-page {
